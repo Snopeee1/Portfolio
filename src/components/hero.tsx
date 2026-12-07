@@ -27,7 +27,7 @@ export function Hero() {
             <span className="hn-line"><span>Gallego<b>.</b></span></span>
           </h1>
           <p className="op-role" data-intro="4" data-mode="text">Full-stack software developer <span>&amp;</span> Shopify / business systems developer</p>
-          <p className="op-lede" data-intro="5" data-mode="text">I build admin platforms, data imports, APIs and mobile apps, plus the Shopify stores in front of them. Running in production for gym groups in Australia and the UK.</p>
+          <p className="op-lede" data-intro="5" data-mode="text">I build admin systems, data imports, APIs, mobile apps and Shopify stores. Most of my time right now goes into Revive Recovery, a member recovery system for Anytime Fitness gym groups in Australia and the UK.</p>
           <div className="op-ctas" data-intro="6" data-label="Buttons">
             <Link href="/#work" className="btn btn-glow" data-intro="6.5" data-label="Button">See my work <ArrowDown size={16} /></Link>
             <Link href="#contact" className="btn btn-ghost" data-intro="6.5" data-label="Button">Let&apos;s talk <ArrowUpRight size={16} /></Link>
@@ -38,10 +38,10 @@ export function Hero() {
 
         <aside className="op-side" data-intro="7" data-label="Stack · auto">
           <div className="op-panel" data-intro="9" data-mode="paint" aria-hidden="true" />
-          <p className="side-intro" data-intro="7.2" data-mode="text"><Sparkle size={14} /> Every system,<br />a different story.</p>
+          <p className="side-intro" data-intro="7.2" data-mode="text"><Sparkle size={14} /> The numbers<br />so far.</p>
           <ul>
             {stats.map(s => <li key={s.label} data-intro="7.5" data-label="Stat"><strong className="display"><CountUp value={s.value} suffix={s.suffix} /></strong><span>{s.label}</span></li>)}
-            <li data-intro="7.5" data-label="Stat"><strong className="display">AU<em>·</em>UK</strong><span>Systems running in production</span></li>
+            <li data-intro="7.5" data-label="Stat"><strong className="display">AU<em>·</em>UK</strong><span>Countries I build systems for</span></li>
           </ul>
         </aside>
       </div>

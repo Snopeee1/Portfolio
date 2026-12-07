@@ -25,23 +25,23 @@ const serviceLinks: Record<string, { slug: string; label: string }> = {
 };
 
 const process = [
-  { title: "The scope", text: "Your setup, users, budget and timeline. We agree what is in, and what is not." },
-  { title: "The system", text: "Flows, data model, integrations and access, decided before the first line of code." },
-  { title: "The build", text: "Working versions in stages you can review, then tested, deployed and handed over." },
+  { title: "Understand it", text: "What you have now, who uses it, your budget and your deadline. We agree on what's included and what isn't." },
+  { title: "Plan it", text: "Screens, data, integrations and who can access what, decided before I start coding." },
+  { title: "Build it", text: "I send working versions in stages so you can check them, then test, deploy and hand it over." },
 ];
 
 const journey = [
-  { when: "Now", title: "Software Developer & Administrator", where: "Anytime Fitness · SEB Group & JYM Group · AU / UK" },
-  { when: "2023 →", title: "Shopify ecommerce developer", where: "Freelance and team projects · themes, storefronts, integrations" },
-  { when: "Before", title: "Junior developer", where: "First role after teaching myself to code" },
-  { when: "2020", title: "Self-taught start", where: "YouTube, broken builds, and reading every error message" },
+  { when: "Now", title: "Software Developer & Administrator", where: "Revive Recovery for Anytime Fitness · SEB Group & JYM Group · AU / UK" },
+  { when: "2023 →", title: "Shopify developer", where: "Freelance and team projects: themes, store setup, integrations" },
+  { when: "Before", title: "Junior developer", where: "My first developer job after teaching myself" },
+  { when: "Start", title: "Learning to code", where: "During the pandemic, from YouTube tutorials and a lot of practice" },
 ];
 
 const wins = [
-  { title: "Revive Recovery live for 39 clubs", meta: "Australia & UK · ongoing" },
-  { title: "10+ Shopify stores & storefronts shipped", meta: "Freelance & team contracts" },
-  { title: "Motovan catalogue moved to Shopify", meta: "API & data integration" },
-  { title: "PetMate mobile prototype", meta: "Figma · React Native · Expo" },
+  { title: "Revive Recovery supporting 39 clubs", meta: "Anytime Fitness · Australia & UK" },
+  { title: "10+ Shopify stores and storefronts", meta: "Freelance and team contracts" },
+  { title: "Motovan supplier data mapped to Shopify", meta: "API integration & data validation" },
+  { title: "PetMate: 33 screens and a mobile prototype", meta: "Figma · React Native · Expo" },
 ];
 
 function ServiceVisual({ kind }: { kind: number }) {
@@ -68,8 +68,8 @@ export default function Home() {
     {/* 01 Work */}
     <section id="work" className="section container">
       <div className="sec-head" data-reveal>
-        <div><p className="tag"><span>01</span> Selected work</p><h2 className="display" data-build data-mode="text">Work that <em className="serif">ships.</em></h2></div>
-        <p className="sec-note">Production systems, Shopify storefronts and mobile apps. Each card shows my role and the project&apos;s real status.</p>
+        <div><p className="tag"><span>01</span> Selected work</p><h2 className="display" data-build data-mode="text">Projects I&apos;ve <em className="serif">worked on.</em></h2></div>
+        <p className="sec-note">Business systems, Shopify stores and mobile apps. Each card says what I did and where the project stands now: live, ongoing, a prototype or still in development.</p>
       </div>
       <div data-reveal><WorkGallery projects={projects} order={order} /></div>
     </section>
@@ -77,7 +77,7 @@ export default function Home() {
     {/* What I build */}
     <section id="expertise" className="section container">
       <div className="sec-head" data-reveal>
-        <div><p className="tag"><span>02</span> What I build</p><h2 className="display" data-build data-mode="text">Made to <em className="serif">run.</em></h2></div>
+        <div><p className="tag"><span>02</span> What I build</p><h2 className="display" data-build data-mode="text">What I can <em className="serif">build for you.</em></h2></div>
         <Link href="#contact" className="link-arrow">Start a project <ArrowUpRight size={15} /></Link>
       </div>
       <div className="svc-grid">
@@ -99,8 +99,8 @@ export default function Home() {
     {/* Data flow */}
     <section className="section container" id="systems">
       <div className="sec-head" data-reveal>
-        <div><p className="tag"><span>03</span> The engineering side</p><h2 className="display" data-build data-mode="text">Data that <em className="serif">flows.</em></h2></div>
-        <p className="sec-note">Behind every dashboard is a pipeline. This is the one I run for Revive Recovery. Pick a stage to follow the data.</p>
+        <div><p className="tag"><span>03</span> Behind the dashboard</p><h2 className="display" data-build data-mode="text">How the data <em className="serif">moves.</em></h2></div>
+        <p className="sec-note">This is the import pipeline I work on for Revive Recovery. Click a step to see what happens at each stage.</p>
       </div>
       <div data-reveal><DataFlow /></div>
     </section>
@@ -109,9 +109,9 @@ export default function Home() {
     <section className="spotlight">
       <div className="container spot-grid">
         <div className="spot-copy" data-reveal>
-          <p className="tag"><span>Now running</span></p>
+          <p className="tag"><span>Main project</span></p>
           <h2 className="display spot-title" data-build data-mode="text">Revive<br />Recovery<b>.</b></h2>
-          <p className="spot-lede">A payment-recovery system for Anytime Fitness gym groups: imports from two billing platforms, recovery cases, follow-ups and reporting in one admin workspace.</p>
+          <p className="spot-lede">A member recovery system for Anytime Fitness gym groups. It imports member and billing data from ClubWise and DebitSuccess, tracks arrears and follow-ups, and gives staff their reports in one admin workspace.</p>
           <ul className="spot-features">
             <li><Upload size={17} /><div><strong>Validated imports</strong><span>ClubWise and DebitSuccess, row by row</span></div></li>
             <li><Users size={17} /><div><strong>Recovery cases</strong><span>Arrears windows, statuses and follow-ups</span></div></li>
@@ -146,11 +146,11 @@ export default function Home() {
           <span className="portrait-tag"><MapPin size={12} /> Iligan City, PH · Remote</span>
         </div>
         <div className="about-intro" data-reveal>
-          <p className="tag"><span>04</span> Behind the builds</p>
-          <h2 className="display" data-build data-mode="text">I don&apos;t just make it work.<br /><em className="serif">I make it make sense.</em></h2>
+          <p className="tag"><span>04</span> About me</p>
+          <h2 className="display" data-build data-mode="text">Self-taught.<br /><em className="serif">Still learning.</em></h2>
           <div className="about-copy">
-            <p data-build data-mode="text">I&apos;m Junry, a full-stack developer who taught himself to code during the pandemic. Today I build and maintain systems that gym groups in two countries run their day on, alongside mobile apps and Shopify storefronts.</p>
-            <p data-build data-mode="text">I work where engineering precision meets creative instinct: clean data, clear admin tools, and interfaces people actually want to use.</p>
+            <p data-build data-mode="text">I&apos;m Junry. I started learning to code during the pandemic, mostly from YouTube, and studied programming before I moved into Shopify work. My first job in tech was as a junior developer.</p>
+            <p data-build data-mode="text">Now I work as a Software Developer &amp; Administrator on Revive Recovery for Anytime Fitness gym groups in Australia and the UK. I also take Shopify and web projects, freelance and with teams. Most projects use something I haven&apos;t used before, so I keep learning as I go.</p>
           </div>
         </div>
       </div>
@@ -165,12 +165,12 @@ export default function Home() {
           <div className="mini-logos">{["Next.js", "React", "TypeScript", "Laravel", "PostgreSQL", "Shopify", "Amazon AWS", "Figma"].map(t => <span key={t} title={t}><ToolLogo name={t} size={20} /></span>)}</div>
         </div>
         <div className="about-col" data-reveal data-build data-label="Column · Process" style={{ ["--d" as string]: 1 }}>
-          <p className="col-label">From idea to live system</p>
+          <p className="col-label">How I work</p>
           <ol className="idea-steps">{process.map((s, i) => <li key={s.title}><span>0{i + 1}</span><div><strong>{s.title}</strong><p>{s.text}</p></div></li>)}</ol>
         </div>
         <figure className="quote-card" data-reveal data-build data-label="Card · Quote" style={{ ["--d" as string]: 2 }}>
           <Image src="/profile/junry-gallego-closeup.png" alt="" width={120} height={120} className="quote-photo" />
-          <blockquote>I build systems.<br />I design experiences.</blockquote>
+          <blockquote>I&apos;ll tell you what&apos;s done, what isn&apos;t, and what it will take.</blockquote>
           <figcaption className="serif">Junry</figcaption>
           <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="link-arrow small"><FileText size={13} /> View résumé <ArrowUpRight size={13} /></a>
         </figure>
@@ -181,12 +181,12 @@ export default function Home() {
     <section id="process" className="section container journey">
       <div className="journey-grid">
         <div data-reveal>
-          <p className="tag"><span>05</span> The journey</p>
-          <h2 className="display" data-build data-mode="text">Always building.<br /><em className="serif">Always shipping.</em></h2>
+          <p className="tag"><span>05</span> Experience</p>
+          <h2 className="display" data-build data-mode="text">How I<br /><em className="serif">got here.</em></h2>
           <ol className="timeline" data-build data-label="List · Timeline">{journey.map(j => <li key={j.title}><span>{j.when}</span><div><strong>{j.title}</strong><p>{j.where}</p></div></li>)}</ol>
         </div>
         <div data-reveal style={{ ["--d" as string]: 1 }}>
-          <h3 className="display wins-title">Little wins,<br /><em className="serif">big meaning.</em></h3>
+          <h3 className="display wins-title">What I&apos;ve<br /><em className="serif">done so far.</em></h3>
           <ul className="wins" data-build data-label="List · Wins">{wins.map((w, i) => <li key={w.title}><span>0{i + 1}</span><div><strong>{w.title}</strong><small>{w.meta}</small></div><CheckCircle2 size={16} /></li>)}</ul>
         </div>
       </div>
@@ -195,7 +195,7 @@ export default function Home() {
     {/* Tools */}
     <section id="tools" className="section tools">
       <div className="container sec-head" data-reveal>
-        <div><p className="tag"><span>06</span> Toolkit</p><h2 className="display" data-build data-mode="text">{allTools.length} tools.<br /><em className="serif">One way of working.</em></h2></div>
+        <div><p className="tag"><span>06</span> Toolkit</p><h2 className="display" data-build data-mode="text">{allTools.length} tools<br /><em className="serif">I&apos;ve worked with.</em></h2></div>
       </div>
       <div className="logo-rows" aria-hidden="true">
         {[allTools.slice(0, half), allTools.slice(half)].map((row, r) => (
@@ -217,7 +217,7 @@ export default function Home() {
 
     {/* FAQ */}
     <section className="section container faq">
-      <div data-reveal><p className="tag">Before we begin</p><h2 className="display" data-build data-mode="text">Questions,<br /><em className="serif">answered.</em></h2></div>
+      <div data-reveal><p className="tag">FAQ</p><h2 className="display" data-build data-mode="text">Common<br /><em className="serif">questions.</em></h2></div>
       <div className="faq-items">{faqs.map((f, i) => <details key={f.question} data-reveal style={{ ["--d" as string]: i }}><summary><span>0{i + 1}</span>{f.question}<Plus size={18} /></summary><p>{f.answer}</p></details>)}</div>
     </section>
 
@@ -225,9 +225,9 @@ export default function Home() {
     <section id="contact" className="contact">
       <div className="container ct-grid">
         <div className="contact-left" data-reveal>
-          <p className="tag"><span>07</span> Your next build</p>
-          <h2 className="display" data-build data-mode="text">Let&apos;s work<br /><em className="serif">together.</em></h2>
-          <p className="sec-note">Tell me what you need, your current platform and your timeline. I reply with questions, not a sales pitch.</p>
+          <p className="tag"><span>07</span> Contact</p>
+          <h2 className="display" data-build data-mode="text">Tell me about<br /><em className="serif">your project.</em></h2>
+          <p className="sec-note">Send me what you need, the platform you&apos;re on and your deadline. I&apos;ll reply with questions first, so we both know the scope before anything starts.</p>
           <ul className="contact-rows">
             <li><a href={`mailto:${profile.email}`}><Mail size={17} /><span><small>Email</small>{profile.email}</span><ArrowUpRight size={15} /></a></li>
             <li><a href={profile.whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} /><span><small>WhatsApp</small>{profile.phone}</span><ArrowUpRight size={15} /></a></li>

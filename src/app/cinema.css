@@ -140,9 +140,12 @@ html[data-reveal="ready"] [data-reveal]:not([data-in="true"]) { opacity: 0; tran
 .project-marquee { background: transparent !important; border-block: 1px solid var(--line) !important; }
 .project-marquee .eyebrow { color: var(--muted) !important; }
 .marquee-heading a, .marquee-heading button { color: var(--text) !important; border-color: var(--line-2) !important; background: transparent !important; }
-.project-brand { background: #f2f4fa !important; border-color: transparent !important; border-radius: 14px !important; transition: transform .35s var(--ease-out) !important; }
-.project-brand:hover { transform: translateY(-4px); }
-.project-brand-caption { color: #4c5470 !important; }
+/* logos only: no cards, no captions; shown in white so every brand reads on the dark band */
+.project-brand { height: 72px !important; justify-content: center !important; background: transparent !important; border: 0 !important; border-radius: 10px !important; opacity: .62; transition: opacity .3s, transform .35s var(--ease-out) !important; }
+.project-brand:hover, .project-brand:focus-visible { opacity: 1; transform: translateY(-3px); }
+.project-brand-image { filter: brightness(0) invert(1) !important; }
+.project-wordmark, .project-wordmark-iligan-bay, .project-wordmark-icybreeze, .project-wordmark-rayo-electric { color: #fff !important; }
+.project-wordmark-rayo-electric svg { color: #fff !important; fill: #fff !important; }
 
 /* ---------- Work ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 30px; }
