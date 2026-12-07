@@ -593,16 +593,16 @@ html[data-loader="on"] .site-header { visibility: hidden; }
 .entry-mark span { display: inline-block; animation: markIn 1s var(--ease-out) both; }
 .entry-mark span:nth-child(2) { animation-delay: .12s; }
 .entry-mark i { width: .19em; height: .19em; margin: 0 0 .05em .07em; background: var(--cobalt); border-radius: .02em; box-shadow: 0 0 40px #2d5ff2aa, 0 0 0 1px #4f7bff; animation: dotIn .6s .55s cubic-bezier(.3,1.6,.5,1) both; }
-.entry-tag { margin: 26px 0 0; font: 800 clamp(22px, 2.7vw, 36px)/1.05 var(--font-manrope), sans-serif; letter-spacing: -.045em; transform: skewX(-9deg); animation: tagRise .8s .7s var(--ease-out) both; }
-.entry-tag em { font-style: normal; color: var(--cobalt-2); }
-.entry-sign { margin: 18px 0 0; font: 400 clamp(34px, 3.6vw, 50px)/1 var(--font-script), cursive; color: var(--ice); }
-.entry-sign span { display: inline-block; padding: 0 .2em .1em; animation: signWrite 1.3s 1.05s steps(28, end) both; }
+.entry-tag { max-width: 760px; margin: 26px 0 0; font: 800 clamp(19px, 2.2vw, 30px)/1.2 var(--font-manrope), sans-serif; letter-spacing: -.03em; color: #ffffff; text-wrap: balance; animation: entryRise .8s .7s var(--ease-out) both; }
+.entry-tag em { font-style: normal; color: #5b86ff; }
+.entry-sign { margin: 20px 0 0; font: 400 clamp(34px, 3.8vw, 54px)/1.1 var(--font-script), cursive; color: #ffffff; }
+.entry-sign span { display: inline-block; padding: 0 .25em .12em; animation: signWrite 1.4s 1.05s steps(34, end) both; }
 .entry-count { height: 0; margin: 26px 0 0; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); animation: entryFade .3s 1.9s reverse both; }
 .entry-count b { font-weight: 500; color: var(--ice); animation: countUp 1.7s .15s linear both; counter-reset: pct var(--pct); }
 .entry-count b::after { content: counter(pct) "%"; }
 @property --pct { syntax: "<integer>"; initial-value: 0; inherits: false; }
 .entry-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; animation: entryRise .7s 2s var(--ease-out) both; }
-.entry-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--cobalt-2); background: var(--cobalt); color: #fff; font: 700 14px/1 var(--font-manrope), sans-serif; letter-spacing: -.01em; cursor: pointer; box-shadow: 0 10px 40px #2d5ff255, inset 0 1px 0 #ffffff33; transition: transform .25s var(--ease-out), box-shadow .25s, background .25s; }
+.entry-btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--cobalt-2); background: var(--cobalt); color: #fff; font: 700 14px/1 var(--font-manrope), sans-serif; letter-spacing: -.01em; cursor: pointer; box-shadow: 0 10px 40px #2d5ff255, inset 0 1px 0 #ffffff33; transition: transform .25s var(--ease-out), box-shadow .25s, background .25s; }
 .entry-btn span { transition: transform .25s var(--ease-out); }
 .entry-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 50px #2d5ff277, inset 0 1px 0 #ffffff33; }
 .entry-btn:hover span { transform: translateX(3px); }
@@ -620,7 +620,6 @@ html[data-loader="on"] .site-header { visibility: hidden; }
 @keyframes markIn { from { opacity: 0; transform: translateY(40%) scale(.96); filter: blur(14px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes dotIn { from { opacity: 0; transform: scale(0) rotate(-45deg); } to { opacity: 1; transform: none; } }
 @keyframes entryRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes tagRise { from { opacity: 0; transform: translateY(14px) skewX(-9deg); } to { opacity: 1; transform: skewX(-9deg); } }
 @keyframes entryFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes signWrite { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes countUp { from { --pct: 0; } to { --pct: 100; } }
