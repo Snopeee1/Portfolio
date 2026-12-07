@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, MapPin, Sparkle } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Sparkle } from "lucide-react";
+import { IdBadge } from "./id-badge";
 import { CountUp } from "./count-up";
 
 const stats = [
@@ -34,11 +34,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="op-portrait" data-intro="3" data-label="Image · portrait.png">
-          <span className="portrait-ring" aria-hidden="true" />
-          <Image src="/profile/junry-gallego-crossed-arms.png" alt="Junry Jumawan Gallego" width={500} height={500} preload sizes="(max-width: 900px) 80vw, 34vw" />
-          <span className="portrait-tag" data-intro="3.5" data-label="Tag"><MapPin size={12} /> Iligan City, PH · Remote</span>
-        </div>
+        <IdBadge placement="hero" />
 
         <aside className="op-side" data-intro="7" data-label="Stack · auto">
           <div className="op-panel" data-intro="9" data-mode="paint" aria-hidden="true" />

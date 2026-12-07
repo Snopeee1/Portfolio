@@ -669,7 +669,7 @@ html[data-loader="on"] .sd-layer { z-index: 120; }
 /* ==========================================================================
    About intro + hanging ID badge (id-badge.tsx)
    ========================================================================== */
-.about-top { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; margin-bottom: clamp(48px, 7vw, 90px); }
+.about-top { display: grid; grid-template-columns: minmax(320px, 460px) 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; margin-bottom: clamp(48px, 7vw, 90px); }
 .about-intro .tag { margin-bottom: 18px; }
 .about-intro h2 { font-size: clamp(46px, 6.4vw, 96px); line-height: .92; }
 .about-copy { display: grid; gap: 14px; max-width: 560px; margin-top: 28px; color: var(--muted); font-size: 16px; line-height: 1.7; }
@@ -703,8 +703,15 @@ html[data-loader="on"] .sd-layer { z-index: 120; }
 .badge-sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(calc(110deg + var(--tilt, 0) * 2deg), transparent 30%, #ffffff12 45%, transparent 60%); }
 .badge-hint { position: absolute; left: 4%; bottom: 3%; margin: 0; font: italic 400 24px/1 var(--font-serif), serif; color: var(--ice); opacity: .75; transform: rotate(-6deg); pointer-events: none; }
 
+/* the badge in the hero's middle column: the lanyard hangs from the top edge */
+.badge-hero { z-index: 3; height: auto; min-height: 600px; align-self: stretch; margin: calc(-1 * clamp(40px, 6vh, 72px)) 0 calc(-1 * clamp(28px, 4vh, 48px)); }
+/* the portrait in About */
+.about-portrait { align-self: end; margin: 0; max-width: 460px; width: 100%; justify-self: center; }
+.about-portrait .portrait-tag { bottom: 22px; }
+
 @media (max-width: 860px) {
   .about-top { grid-template-columns: 1fr; gap: 10px; }
+  .badge-hero { min-height: 580px; max-width: 420px; width: 100%; margin: 28px auto 0; justify-self: center; }
   .badge-stage { height: 560px; max-width: 420px; width: 100%; margin: calc(-1 * clamp(30px, 6vw, 60px)) auto 0; }
   .badge-card { width: 210px; padding: 14px 14px 12px; }
   .badge-photo { height: 170px; }

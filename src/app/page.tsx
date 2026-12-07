@@ -1,13 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Activity, ArrowUpRight, CheckCircle2, Database, FileCheck2, FileText, LayoutDashboard, Mail, MessageCircle, Phone, Plus, ShieldCheck, Upload, Users } from "lucide-react";
+import { Activity, ArrowUpRight, CheckCircle2, Database, FileCheck2, FileText, LayoutDashboard, Mail, MapPin, MessageCircle, Phone, Plus, ShieldCheck, Upload, Users } from "lucide-react";
 import { Hero } from "@/components/hero";
 import { ProjectMarquee } from "@/components/project-marquee";
 import { ToolLogo } from "@/components/tool-logo";
 import { SocialLinks } from "@/components/social-links";
 import { ContactForm } from "@/components/contact-form";
 import { RevealObserver } from "@/components/reveal-observer";
-import { IdBadge } from "@/components/id-badge";
 import { EntranceLoader } from "@/components/entrance-loader";
 import { WorkGallery } from "@/components/work-gallery";
 import { DataFlow } from "@/components/data-flow";
@@ -141,7 +140,11 @@ export default function Home() {
     {/* About + process */}
     <section id="about" className="section container about">
       <div className="about-top">
-        <IdBadge />
+        <div className="op-portrait about-portrait" data-build data-label="Image · portrait.png">
+          <span className="portrait-ring" aria-hidden="true" />
+          <Image src="/profile/junry-gallego-crossed-arms.png" alt="Junry Jumawan Gallego" width={500} height={500} sizes="(max-width: 860px) 80vw, 380px" />
+          <span className="portrait-tag"><MapPin size={12} /> Iligan City, PH · Remote</span>
+        </div>
         <div className="about-intro" data-reveal>
           <p className="tag"><span>04</span> Behind the builds</p>
           <h2 className="display" data-build data-mode="text">I don&apos;t just make it work.<br /><em className="serif">I make it make sense.</em></h2>

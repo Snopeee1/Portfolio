@@ -14,7 +14,7 @@ const STRAP_TEXT = "JUNRY GALLEGO ✦ BUILT TO SHIP ✦ ".repeat(6);
 
 type P = { x: number; y: number; px: number; py: number };
 
-export function IdBadge() {
+export function IdBadge({ placement = "about" }: { placement?: "hero" | "about" }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const strapRef = useRef<SVGPathElement>(null);
@@ -79,7 +79,7 @@ export function IdBadge() {
         /* keep the card inside the stage so it can't be flung off-screen */
         const c = pts[last];
         c.x = Math.min(W - cardW * .45, Math.max(cardW * .45, c.x));
-        c.y = Math.min(H + cardH * .2, Math.max(cardH * .3, c.y));
+        c.y = Math.min(H - cardH * .5 - 8, Math.max(cardH * .3, c.y));
       }
     };
 
@@ -167,7 +167,8 @@ export function IdBadge() {
   }, []);
 
   return (
-    <div ref={stageRef} className="badge-stage" data-build data-label="Badge · Lanyard">
+    <div ref={stageRef} className={placement === "hero" ? "badge-stage badge-hero" : "badge-stage"}
+      {...(placement === "hero" ? { "data-intro": "3" } : { "data-build": "" })} data-label="Badge · ID">
       <svg className="badge-strap" aria-hidden="true">
         <defs><path id="strap-path" ref={strapTextRef} /></defs>
         <path ref={strapRef} className="strap-band" />
@@ -177,7 +178,7 @@ export function IdBadge() {
         <span className="badge-clip" aria-hidden="true"><i /></span>
         <div className="badge-top" aria-hidden="true"><b>JG<i>.</i></b><span>Studio pass</span></div>
         <div className="badge-photo" aria-hidden="true">
-          <Image src="/profile/junry-gallego-crossed-arms.png" alt="" width={300} height={300} sizes="200px" draggable={false} />
+          <Image src="/profile/junry-gallego-crossed-arms.png" alt="" width={300} height={300} sizes="240px" draggable={false} preload={placement === "hero"} />
         </div>
         <div className="badge-info" aria-hidden="true">
           <strong>Junry J. Gallego</strong>
