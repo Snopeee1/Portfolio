@@ -41,7 +41,7 @@ export function EntranceLoader() {
       onKeyDown={e => { if (e.key === "Escape") enter(); }}>
       <div className="entry-grain" aria-hidden="true" />
       <div className="entry-glow" aria-hidden="true" />
-      <p className="entry-corner tl" data-ebuild="4" data-mode="text">JG<i>.</i> Studio <span>— Junry Gallego</span></p>
+      <p className="entry-corner tl" data-ebuild="4" data-mode="text">JG<i>.</i> <span>— Junry Gallego</span></p>
       <p className="entry-corner tr" data-ebuild="4" data-mode="text">Portfolio <span>&rsquo;26</span></p>
 
       <div className="entry-center">
