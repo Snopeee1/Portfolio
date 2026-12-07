@@ -46,7 +46,7 @@ export function EntranceLoader() {
         <p id="entry-title" className="entry-mark" aria-label="JG, Junry Gallego">
           <span aria-hidden="true">J</span><span aria-hidden="true">G</span><i aria-hidden="true" />
         </p>
-        <p id="entry-tag" className="entry-tag">Full-stack Software Developer <em>&amp; Shopify / Business Systems Developer</em></p>
+        <p id="entry-tag" className="entry-tag">Full-stack Software Developer <em>&amp;&nbsp;Shopify / Business Systems Developer</em></p>
         <p className="entry-sign"><span>Junry Jumawan Gallego</span></p>
         <p className="entry-count" aria-hidden="true">Loading portfolio <b /></p>
         <div className="entry-ctas">
