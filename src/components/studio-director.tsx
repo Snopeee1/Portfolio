@@ -90,6 +90,7 @@ const IDLE_TARGETS = [
   ".wins li", ".timeline li", ".faq-items details", ".contact-rows a", ".project-card", ".op-side li",
   ".about-col", ".quote-card", ".spot-copy h2", ".op-name",
 ].join(",");
+const ENTRY_IDLE = ".entry-tag, .entry-sign, .entry-btn, .entry-corner, .entry-mark";
 
 const ARROW = '<svg width="20" height="20" viewBox="0 0 18 18"><path d="M2 1.5 16 7.4 9.6 9.4 7.2 16 2 1.5Z" fill="currentColor" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 const BEAM = '<svg width="14" height="22" viewBox="0 0 14 22"><path d="M3 1.5h3l1 1 1-1h3M3 20.5h3l1-1 1 1h3M7 2.5v17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -110,7 +111,7 @@ export function StudioDirector() {
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const revealAll = () => {
-      document.querySelectorAll<HTMLElement>("[data-intro]:not([data-built]), [data-build]:not([data-built])").forEach(el => { el.dataset.built = "true"; });
+      document.querySelectorAll<HTMLElement>("[data-intro]:not([data-built]), [data-build]:not([data-built]), [data-ebuild]:not([data-built])").forEach(el => { el.dataset.built = "true"; });
       document.querySelector<HTMLElement>(".opening")?.setAttribute("data-phase", "done");
     };
     const simpleMode = () => {
@@ -304,13 +305,14 @@ export function StudioDirector() {
       const v = view();
       const cx = v.w * .5, cy = v.top + window.innerHeight * .46;
       /* the cluster, like the opening frame of the reel */
+      const held = cursors.map(c => claim(c, false));
       cursors.forEach((c, i) => {
         place(c, cx + Math.cos(i * 1.05) * 26 + rand(-6, 6), cy + Math.sin(i * 1.05) * 20 + rand(-6, 6));
         c.el.style.transitionDelay = `${i * 50}ms`;
         show(c);
       });
       await later(520);
-      cursors.forEach(c => { c.el.style.transitionDelay = ""; });
+      cursors.forEach((c, i) => { c.el.style.transitionDelay = ""; release(c, held[i]); });
 
       /* every element gets its own job: it waits for its parent block, then
          for a free cursor, so many things are built at the same time */
@@ -323,6 +325,38 @@ export function StudioDirector() {
       })());
       await Promise.all(jobs);
       hero?.setAttribute("data-phase", "done");
+    };
+
+    /* ---------- entrance screen ----------
+       when the loader reaches 100% the cursors gather at the JG dot, then
+       type the tagline, name and corner notes and drag out the buttons */
+    const runEntry = async () => {
+      await later(Math.max(0, 3500 - performance.now()));
+      if (!alive || root.dataset.loader !== "on") return;
+      const targets = Array.from(document.querySelectorAll<HTMLElement>(".entry [data-ebuild]:not([data-built])"))
+        .sort((a, b) => Number(a.dataset.ebuild) - Number(b.dataset.ebuild));
+      const dot = document.querySelector(".entry-mark i")?.getBoundingClientRect();
+      const cx = dot ? dot.left + dot.width / 2 + window.scrollX : vw() / 2;
+      const cy = dot ? dot.top + dot.height / 2 + window.scrollY : window.scrollY + window.innerHeight / 2;
+      const held = cursors.map(c => claim(c, false));
+      cursors.forEach((c, i) => {
+        place(c, cx + Math.cos(i * 1.1) * 30 + rand(-6, 6), cy + Math.sin(i * 1.1) * 24 + rand(-6, 6));
+        c.el.style.transitionDelay = `${i * 45}ms`;
+        show(c);
+      });
+      await later(480);
+      cursors.forEach((c, i) => { c.el.style.transitionDelay = ""; release(c, held[i]); });
+      const jobs = targets.map((el, n) => (async () => {
+        await later(n * 110);
+        const c = await waitCursor(3000);
+        if (!c) { el.dataset.built = el.dataset.mode === "text" ? "typed" : "true"; return; }
+        await build(el, c, (el.dataset.mode as Mode) || "block", true);
+      })());
+      await Promise.all(jobs);
+      if (root.dataset.loader !== "on") return;
+      document.querySelector<HTMLElement>(".entry-btn")?.focus({ preventScroll: true });
+      /* step away from the text so the screen reads clean */
+      cursors.forEach(c => { if (!c.busy) void wander(c); });
     };
 
     /* ---------- scroll builds ---------- */
@@ -381,7 +415,7 @@ export function StudioDirector() {
     /* ---------- idle: wander + select ---------- */
     const select = async (c: Cursor) => {
       const v = view();
-      const pool = Array.from(document.querySelectorAll<HTMLElement>(IDLE_TARGETS)).filter(el => {
+      const pool = Array.from(document.querySelectorAll<HTMLElement>(root.dataset.loader === "on" ? ENTRY_IDLE : IDLE_TARGETS)).filter(el => {
         const r = pageRect(el);
         return r.w > 30 && r.h > 16 && r.y > v.top + 60 && r.y + r.h < v.bottom - 20 && r.x >= 0 && r.x + r.w <= v.w
           && (!el.closest("[data-build]") || (el.closest("[data-build]") as HTMLElement).dataset.built);
@@ -396,7 +430,7 @@ export function StudioDirector() {
         const r = pageRect(el);
         await move(c, r.x + r.w * rand(.3, .8), r.y + r.h * rand(.3, .7));
         if (c.job !== job) return;
-        const tag = /^H[1-3]$/.test(el.tagName) ? "Text" : el.matches(".btn,.chip") ? "Button" : "Frame";
+        const tag = /^H[1-3]$/.test(el.tagName) || el.matches(".entry-tag,.entry-sign,.entry-corner,.entry-mark") ? "Text" : el.matches(".btn,.chip,.entry-btn") ? "Button" : "Frame";
         s = document.createElement("div");
         s.className = "sd-select";
         s.style.setProperty("--c", c.el.style.color);
@@ -418,12 +452,23 @@ export function StudioDirector() {
         onScreen(c);
         show(c);
         const v = view();
-        await move(c, rand(40, v.w - 80), rand(v.top + 90, v.bottom - 60), rand(900, 1600));
+        if (root.dataset.loader === "on") {
+          /* on the entrance screen, keep the middle (name, buttons) clear */
+          const side = Math.random() < .5;
+          const x = side ? (Math.random() < .5 ? rand(30, v.w * .2) : rand(v.w * .8, v.w - 80)) : rand(40, v.w - 80);
+          const y = side ? rand(v.top + 90, v.bottom - 60) : (Math.random() < .5 ? rand(v.top + 60, v.top + window.innerHeight * .18) : rand(v.bottom - window.innerHeight * .18, v.bottom - 50));
+          await move(c, x, y, rand(900, 1500));
+        } else {
+          await move(c, rand(40, v.w - 80), rand(v.top + 90, v.bottom - 60), rand(900, 1600));
+        }
       } finally {
         release(c, job);
       }
     };
+    let idling = false;
     const idleLoop = async () => {
+      if (idling) return;
+      idling = true;
       while (alive) {
         await later(rand(300, 600));
         if (document.hidden) continue;
@@ -447,6 +492,10 @@ export function StudioDirector() {
       timers.push(poll);
     });
     (async () => {
+      if (root.dataset.loader === "on") {
+        await runEntry();
+        void idleLoop();
+      }
       const entry = await waitForEntry();
       if (!alive) return;
       if (entry.simple) { layer.innerHTML = ""; simpleMode(); return; }

@@ -583,7 +583,7 @@ html[data-loader="on"] .site-header { visibility: hidden; }
 .entry-glow { position: absolute; inset: -20%; background: radial-gradient(40% 34% at 50% 62%, #2d5ff238, transparent 70%), radial-gradient(30% 26% at 72% 30%, #6d5cff1c, transparent 70%); animation: entryGlow 6s ease-in-out infinite alternate; }
 .entry-grain { position: absolute; inset: 0; opacity: .09; mix-blend-mode: overlay; pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.entry-corner { position: absolute; margin: 0; font: 500 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); animation: entryFade .8s .3s var(--ease-out) both; }
+.entry-corner { position: absolute; margin: 0; font: 500 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .entry-corner span { color: var(--dim); }
 .entry-corner i { color: var(--cobalt-2); font-style: normal; }
 .entry-corner.tl { top: 26px; left: 30px; } .entry-corner.tr { top: 26px; right: 30px; }
@@ -610,11 +610,11 @@ html[data-loader="on"] .site-header { visibility: hidden; }
 .entry-count b { font-weight: 500; color: #5b86ff; animation: countUp var(--lt) var(--ld) cubic-bezier(.55,.08,.35,1) both; counter-reset: pct var(--pct); }
 .entry-count b::after { content: counter(pct) "%"; }
 @property --pct { syntax: "<integer>"; initial-value: 0; inherits: false; }
-.entry-tag { max-width: 760px; margin: 24px 0 0; font: 800 clamp(24px, 3vw, 42px)/1.1 var(--font-manrope), sans-serif; letter-spacing: -.045em; color: #ffffff; text-wrap: balance; animation: entryRise .8s 3.25s var(--ease-out) both; }
+.entry-tag { max-width: 760px; margin: 24px 0 0; font: 800 clamp(24px, 3vw, 42px)/1.1 var(--font-manrope), sans-serif; letter-spacing: -.045em; color: #ffffff; text-wrap: balance; }
 .entry-tag em { font-style: normal; color: #5b86ff; }
 .entry-sign { margin: 18px 0 0; font: italic 400 clamp(30px, 3.4vw, 46px)/1.1 var(--font-serif), serif; color: #ffffff; }
-.entry-sign span { display: inline-block; padding: 0 .25em .12em; animation: signWrite 1.2s 3.45s steps(34, end) both; }
-.entry-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; animation: entryRise .7s 3.8s var(--ease-out) both; }
+.entry-sign span { display: inline-block; padding: 0 .25em .12em; }
+.entry-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
 .entry-btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--cobalt-2); background: var(--cobalt); color: #fff; font: 700 14px/1 var(--font-manrope), sans-serif; letter-spacing: -.01em; cursor: pointer; box-shadow: 0 10px 40px #2d5ff255, inset 0 1px 0 #ffffff33; transition: transform .25s var(--ease-out), box-shadow .25s, background .25s; }
 .entry-btn span { transition: transform .25s var(--ease-out); }
 .entry-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 50px #2d5ff277, inset 0 1px 0 #ffffff33; }
@@ -623,6 +623,12 @@ html[data-loader="on"] .site-header { visibility: hidden; }
 .entry-btn.ghost:hover { border-color: var(--muted); background: #ffffff08; }
 .entry-btn:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
 .entry-edge { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--grad); box-shadow: 0 0 24px #4f7bff; opacity: 0; }
+
+/* built by the cursors at 100%; a failsafe shows them if scripts never run */
+html[data-loader="on"] .entry [data-ebuild]:not([data-built]) { opacity: 0; animation: entryFade .6s 7.5s both; }
+html[data-loader="on"] .entry [data-ebuild][data-built="true"] { animation: builtIn .55s var(--ease-out) both; }
+html[data-loader="on"] .entry [data-ebuild][data-built="typing"], html[data-loader="on"] .entry [data-ebuild][data-built="typed"] { opacity: 1; animation: none; }
+html[data-loader="on"] .sd-layer { z-index: 120; }
 
 /* leaving: content lifts and blurs, then the screen wipes up */
 .entry[data-leaving] .entry-center { animation: entryOut .55s var(--ease) both; }
