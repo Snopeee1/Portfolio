@@ -7,6 +7,8 @@ import { ToolLogo } from "@/components/tool-logo";
 import { SocialLinks } from "@/components/social-links";
 import { ContactForm } from "@/components/contact-form";
 import { RevealObserver } from "@/components/reveal-observer";
+import { IdBadge } from "@/components/id-badge";
+import { EntranceLoader } from "@/components/entrance-loader";
 import { WorkGallery } from "@/components/work-gallery";
 import { DataFlow } from "@/components/data-flow";
 import { CountUp } from "@/components/count-up";
@@ -54,6 +56,7 @@ export default function Home() {
   const half = Math.ceil(allTools.length / 2);
 
   return <main id="main" className="home">
+    <EntranceLoader />
     <RevealObserver />
     <Hero />
 
@@ -137,9 +140,16 @@ export default function Home() {
 
     {/* About + process */}
     <section id="about" className="section container about">
-      <div className="sec-head" data-reveal>
-        <div><p className="tag"><span>04</span> Behind the builds</p><h2 className="display" data-build data-mode="text">Engineering precision.<br /><em className="serif">Creative instinct.</em></h2></div>
-        <p className="sec-note">I taught myself to code during the pandemic. Today I build and maintain systems that gym groups in two countries run their day on, alongside mobile apps and storefronts.</p>
+      <div className="about-top">
+        <IdBadge />
+        <div className="about-intro" data-reveal>
+          <p className="tag"><span>04</span> Behind the builds</p>
+          <h2 className="display" data-build data-mode="text">I don&apos;t just make it work.<br /><em className="serif">I make it make sense.</em></h2>
+          <div className="about-copy">
+            <p data-build data-mode="text">I&apos;m Junry, a full-stack developer who taught himself to code during the pandemic. Today I build and maintain systems that gym groups in two countries run their day on, alongside mobile apps and Shopify storefronts.</p>
+            <p data-build data-mode="text">I work where engineering precision meets creative instinct: clean data, clear admin tools, and interfaces people actually want to use.</p>
+          </div>
+        </div>
       </div>
       <div className="about-grid">
         <div className="about-col" data-reveal data-build data-label="Column · Roles">

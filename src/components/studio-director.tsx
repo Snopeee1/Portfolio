@@ -113,7 +113,12 @@ export function StudioDirector() {
       document.querySelectorAll<HTMLElement>("[data-intro]:not([data-built]), [data-build]:not([data-built])").forEach(el => { el.dataset.built = "true"; });
       document.querySelector<HTMLElement>(".opening")?.setAttribute("data-phase", "done");
     };
-    if (reduced) { revealAll(); return; }
+    const simpleMode = () => {
+      delete root.dataset.studio;
+      delete root.dataset.sd;
+      revealAll();
+    };
+    if (reduced || root.dataset.simple === "true") { simpleMode(); return; }
 
     let alive = true;
     const timers: number[] = [];
@@ -372,7 +377,6 @@ export function StudioDirector() {
       cancelAnimationFrame(pendingWatch);
       pendingWatch = requestAnimationFrame(watch);
     });
-    mo.observe(document.body, { childList: true, subtree: true });
 
     /* ---------- idle: wander + select ---------- */
     const select = async (c: Cursor) => {
@@ -431,9 +435,24 @@ export function StudioDirector() {
     };
 
     /* ---------- go ---------- */
-    root.dataset.sd = "ready";
-    watch();
+    /* while the entrance screen is up, wait for the visitor's choice */
+    const waitForEntry = () => new Promise<{ simple: boolean }>(res => {
+      if (root.dataset.loader !== "on") return res({ simple: false });
+      let poll = 0;
+      const done = (v: { simple: boolean }) => { window.clearInterval(poll); window.removeEventListener("studio:enter", onEnter); res(v); };
+      const onEnter = (e: Event) => done((e as CustomEvent<{ simple: boolean }>).detail ?? { simple: false });
+      window.addEventListener("studio:enter", onEnter);
+      /* backup: the screen was lifted some other way (e.g. the no-JS failsafe) */
+      poll = window.setInterval(() => { if (root.dataset.loader !== "on") done({ simple: root.dataset.simple === "true" }); }, 400);
+      timers.push(poll);
+    });
     (async () => {
+      const entry = await waitForEntry();
+      if (!alive) return;
+      if (entry.simple) { layer.innerHTML = ""; simpleMode(); return; }
+      root.dataset.sd = "ready";
+      watch();
+      mo.observe(document.body, { childList: true, subtree: true });
       if (introTargets.length) await runIntro();
       else {
         const v = view();

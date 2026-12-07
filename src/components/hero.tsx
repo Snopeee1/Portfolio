@@ -21,7 +21,7 @@ export function Hero() {
         <div className="op-copy">
           <div className="op-panel" data-intro="8" data-mode="paint" aria-hidden="true" />
           <p className="op-hello serif" data-intro="1" data-mode="text">Hello, I&apos;m</p>
-          <h1 id="op-title" className="op-name display" data-intro="2" data-label="Heading · H1">
+          <h1 id="op-title" tabIndex={-1} className="op-name display" data-intro="2" data-label="Heading · H1">
             <span className="hn-line"><span>Junry</span></span>
             <span className="hn-line"><span>Jumawan</span></span>
             <span className="hn-line"><span>Gallego<b>.</b></span></span>
