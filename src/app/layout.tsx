@@ -9,7 +9,6 @@ import "./cinema.css";
 
 const manrope = localFont({ src: "./fonts/Manrope-Variable.ttf", variable: "--font-manrope", display: "swap", weight: "200 800" });
 const anton = localFont({ src: "./fonts/Anton-Regular.woff2", variable: "--font-anton", display: "swap", weight: "400" });
-const script = localFont({ src: "./fonts/PinyonScript-Regular.woff2", variable: "--font-script", display: "swap", weight: "400" });
 const serif = localFont({ src: "./fonts/InstrumentSerif-Italic.woff2", variable: "--font-serif", display: "swap", weight: "400", style: "italic" });
 const plexMono = localFont({ src: [{ path: "./fonts/IBMPlexMono-Regular.ttf", weight: "400" }, { path: "./fonts/IBMPlexMono-Medium.ttf", weight: "500" }], variable: "--font-plex-mono", display: "swap" });
 const description = "Full-Stack Software Developer | Admin & Server-Side Systems | Shopify Ecommerce Developer. Explore Junry Jumawan Gallego’s web and mobile applications, business systems, Shopify projects, and Figma design.";
@@ -26,5 +25,5 @@ export const metadata: Metadata = {
 const studioFlag = "try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.dataset.studio='on';if(location.pathname==='/'){d.dataset.loader='on';setTimeout(function(){if(!d.dataset.hydrated)delete d.dataset.loader},9000)}}catch(e){}";
 export const viewport: Viewport = { themeColor: "#06080f", colorScheme: "dark" };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" data-scroll-behavior="smooth" className={`${manrope.variable} ${plexMono.variable} ${anton.variable} ${serif.variable} ${script.variable}`} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: studioFlag }} /></head><body suppressHydrationWarning><a className="skip-link" href="#main">Skip to content</a><SiteHeader />{children}<SiteFooter /><StudioDirector /></body></html>;
+  return <html lang="en" data-scroll-behavior="smooth" className={`${manrope.variable} ${plexMono.variable} ${anton.variable} ${serif.variable}`} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: studioFlag }} /></head><body suppressHydrationWarning><a className="skip-link" href="#main">Skip to content</a><SiteHeader />{children}<SiteFooter /><StudioDirector /></body></html>;
 }

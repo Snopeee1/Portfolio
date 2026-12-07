@@ -593,9 +593,9 @@ html[data-loader="on"] .site-header { visibility: hidden; }
 .entry-mark span { display: inline-block; animation: markIn 1s var(--ease-out) both; }
 .entry-mark span:nth-child(2) { animation-delay: .12s; }
 .entry-mark i { width: .19em; height: .19em; margin: 0 0 .05em .07em; background: var(--cobalt); border-radius: .02em; box-shadow: 0 0 40px #2d5ff2aa, 0 0 0 1px #4f7bff; animation: dotIn .6s .55s cubic-bezier(.3,1.6,.5,1) both; }
-.entry-tag { max-width: 760px; margin: 26px 0 0; font: 800 clamp(19px, 2.2vw, 30px)/1.2 var(--font-manrope), sans-serif; letter-spacing: -.03em; color: #ffffff; text-wrap: balance; animation: entryRise .8s .7s var(--ease-out) both; }
+.entry-tag { max-width: 760px; margin: 24px 0 0; font: 800 clamp(24px, 3vw, 42px)/1.1 var(--font-manrope), sans-serif; letter-spacing: -.045em; color: #ffffff; text-wrap: balance; animation: entryRise .8s .7s var(--ease-out) both; }
 .entry-tag em { font-style: normal; color: #5b86ff; }
-.entry-sign { margin: 20px 0 0; font: 400 clamp(34px, 3.8vw, 54px)/1.1 var(--font-script), cursive; color: #ffffff; }
+.entry-sign { margin: 18px 0 0; font: italic 400 clamp(30px, 3.4vw, 46px)/1.1 var(--font-serif), serif; color: #ffffff; }
 .entry-sign span { display: inline-block; padding: 0 .25em .12em; animation: signWrite 1.4s 1.05s steps(34, end) both; }
 .entry-count { height: 0; margin: 26px 0 0; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); animation: entryFade .3s 1.9s reverse both; }
 .entry-count b { font-weight: 500; color: var(--ice); animation: countUp 1.7s .15s linear both; counter-reset: pct var(--pct); }
@@ -674,7 +674,7 @@ html[data-loader="on"] .site-header { visibility: hidden; }
 .badge-code i { height: 22px; background: #0a0e19; }
 .badge-code small { flex-basis: 100%; font: 500 8px/1 var(--mono); letter-spacing: .14em; color: #0a0e19; }
 .badge-sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(calc(110deg + var(--tilt, 0) * 2deg), transparent 30%, #ffffff12 45%, transparent 60%); }
-.badge-hint { position: absolute; left: 4%; bottom: 3%; margin: 0; font: 400 26px/1 var(--font-script), cursive; color: var(--ice); opacity: .7; transform: rotate(-6deg); pointer-events: none; }
+.badge-hint { position: absolute; left: 4%; bottom: 3%; margin: 0; font: italic 400 24px/1 var(--font-serif), serif; color: var(--ice); opacity: .75; transform: rotate(-6deg); pointer-events: none; }
 
 @media (max-width: 860px) {
   .about-top { grid-template-columns: 1fr; gap: 10px; }

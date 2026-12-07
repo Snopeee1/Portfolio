@@ -5,7 +5,7 @@ import { profile } from "@/data/portfolio";
 
 /* Cinematic entrance on the home page. The pre-paint script in layout.tsx sets
    html[data-loader="on"], so the screen is up from the first frame; the
-   intro (monogram, role, name, counter) is pure CSS and runs even before
+   intro (monogram, tagline, name, counter) is pure CSS and runs even before
    hydration. "Enter the Portfolio" lifts the screen and the cursors build
    the page; "See my Resume" opens the résumé in a new tab.
    If scripts never run, the pre-paint script lifts the screen on its own. */
@@ -46,7 +46,7 @@ export function EntranceLoader() {
         <p id="entry-title" className="entry-mark" aria-label="JG, Junry Gallego">
           <span aria-hidden="true">J</span><span aria-hidden="true">G</span><i aria-hidden="true" />
         </p>
-        <p id="entry-tag" className="entry-tag">Full-stack Software Developer <em>&amp;&nbsp;Shopify / Business Systems Developer</em></p>
+        <p id="entry-tag" className="entry-tag">systems that run. <em>stores that sell.</em></p>
         <p className="entry-sign"><span>Junry Jumawan Gallego</span></p>
         <p className="entry-count" aria-hidden="true">Loading portfolio <b /></p>
         <div className="entry-ctas">
