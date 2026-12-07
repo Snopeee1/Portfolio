@@ -589,19 +589,32 @@ html[data-loader="on"] .site-header { visibility: hidden; }
 .entry-corner.tl { top: 26px; left: 30px; } .entry-corner.tr { top: 26px; right: 30px; }
 .entry-corner.bl { bottom: 26px; left: 30px; } .entry-corner.br { bottom: 26px; right: 30px; text-align: right; }
 .entry-center { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 20px; }
-.entry-mark { display: flex; align-items: flex-end; margin: 0; font: 800 clamp(120px, 19vw, 250px)/.82 var(--font-manrope), sans-serif; letter-spacing: -.085em; color: #f3f5fb; }
+/* the loading stage: JG centred, the square dot circles it while the counter
+   runs, then lands after the G; the rest of the screen rises in after */
+.entry-markwrap { --ld: .35s; --lt: 2.3s; --land: 2.65s; --theta: 24.7deg; --home: .635em; --dx: 0em; --dy: 0em;
+  --fs: clamp(120px, 19vw, 250px); position: relative; font-size: var(--fs); animation: markSettle .8s calc(var(--land) + .25s) cubic-bezier(.65,0,.25,1) both; }
+.entry-mark { display: flex; align-items: flex-end; margin: 0; font: 800 1em/.82 var(--font-manrope), sans-serif; letter-spacing: -.085em; color: #f3f5fb; }
 .entry-mark span { display: inline-block; animation: markIn 1s var(--ease-out) both; }
 .entry-mark span:nth-child(2) { animation-delay: .12s; }
-.entry-mark i { width: .19em; height: .19em; margin: 0 0 .05em .07em; background: var(--cobalt); border-radius: .02em; box-shadow: 0 0 40px #2d5ff2aa, 0 0 0 1px #4f7bff; animation: dotIn .6s .55s cubic-bezier(.3,1.6,.5,1) both; }
-.entry-tag { max-width: 760px; margin: 24px 0 0; font: 800 clamp(24px, 3vw, 42px)/1.1 var(--font-manrope), sans-serif; letter-spacing: -.045em; color: #ffffff; text-wrap: balance; animation: entryRise .8s .7s var(--ease-out) both; }
-.entry-tag em { font-style: normal; color: #5b86ff; }
-.entry-sign { margin: 18px 0 0; font: italic 400 clamp(30px, 3.4vw, 46px)/1.1 var(--font-serif), serif; color: #ffffff; }
-.entry-sign span { display: inline-block; padding: 0 .25em .12em; animation: signWrite 1.4s 1.05s steps(34, end) both; }
-.entry-count { height: 0; margin: 26px 0 0; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); animation: entryFade .3s 1.9s reverse both; }
-.entry-count b { font-weight: 500; color: var(--ice); animation: countUp 1.7s .15s linear both; counter-reset: pct var(--pct); }
+.entry-mark i { width: .19em; height: .19em; margin: 0 0 .05em .07em; background: var(--cobalt); border-radius: .02em; box-shadow: 0 0 40px #2d5ff2aa, 0 0 0 1px #4f7bff; animation: dotLand .5s calc(var(--land) + .4s) cubic-bezier(.3,1.6,.5,1) both; }
+.entry-ring, .entry-orbit { position: absolute; left: calc(50% + var(--dx)); top: calc(50% + var(--dy)); }
+.entry-ring { width: 1.8em; height: 1.8em; margin: -.9em; border-radius: 50%; border: 1px solid #4f7bff26;
+  background: conic-gradient(from 90deg, transparent 0 55%, #4f7bff 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  animation: ringIn .5s .15s var(--ease-out) both, orbitSpin var(--lt) var(--ld) cubic-bezier(.55,.08,.35,1) both, ringOut .45s var(--land) var(--ease) forwards; }
+.entry-orbit { width: 0; height: 0; animation: orbitSpin var(--lt) var(--ld) cubic-bezier(.55,.08,.35,1) both; }
+.entry-orb { position: absolute; left: 0; top: 0; width: .19em; height: .19em; margin: -.095em 0 0 -.095em; background: var(--cobalt); border-radius: .02em; box-shadow: 0 0 30px #4f7bffcc, 0 0 0 1px #4f7bff;
+  transform: translateX(.9em); animation: orbIn .45s .2s var(--ease-out) both, orbHome .45s var(--land) cubic-bezier(.5,0,.3,1) forwards, orbHide .01s calc(var(--land) + .42s) forwards; }
+.entry-count { position: absolute; left: 50%; top: calc(50% + var(--fs) * 1.04); margin: 0; transform: translateX(-50%); white-space: nowrap; font: 500 12px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #ffffff; animation: entryFade .45s .3s both, countOut .4s var(--land) forwards; }
+.entry-count b { font-weight: 500; color: #5b86ff; animation: countUp var(--lt) var(--ld) cubic-bezier(.55,.08,.35,1) both; counter-reset: pct var(--pct); }
 .entry-count b::after { content: counter(pct) "%"; }
 @property --pct { syntax: "<integer>"; initial-value: 0; inherits: false; }
-.entry-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; animation: entryRise .7s 2s var(--ease-out) both; }
+.entry-tag { max-width: 760px; margin: 24px 0 0; font: 800 clamp(24px, 3vw, 42px)/1.1 var(--font-manrope), sans-serif; letter-spacing: -.045em; color: #ffffff; text-wrap: balance; animation: entryRise .8s 3.25s var(--ease-out) both; }
+.entry-tag em { font-style: normal; color: #5b86ff; }
+.entry-sign { margin: 18px 0 0; font: italic 400 clamp(30px, 3.4vw, 46px)/1.1 var(--font-serif), serif; color: #ffffff; }
+.entry-sign span { display: inline-block; padding: 0 .25em .12em; animation: signWrite 1.2s 3.45s steps(34, end) both; }
+.entry-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; animation: entryRise .7s 3.8s var(--ease-out) both; }
 .entry-btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--cobalt-2); background: var(--cobalt); color: #fff; font: 700 14px/1 var(--font-manrope), sans-serif; letter-spacing: -.01em; cursor: pointer; box-shadow: 0 10px 40px #2d5ff255, inset 0 1px 0 #ffffff33; transition: transform .25s var(--ease-out), box-shadow .25s, background .25s; }
 .entry-btn span { transition: transform .25s var(--ease-out); }
 .entry-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 50px #2d5ff277, inset 0 1px 0 #ffffff33; }
@@ -618,7 +631,15 @@ html[data-loader="on"] .site-header { visibility: hidden; }
 .entry[data-leaving] .entry-edge { opacity: 1; }
 
 @keyframes markIn { from { opacity: 0; transform: translateY(40%) scale(.96); filter: blur(14px); } to { opacity: 1; transform: none; filter: none; } }
-@keyframes dotIn { from { opacity: 0; transform: scale(0) rotate(-45deg); } to { opacity: 1; transform: none; } }
+@keyframes dotLand { 0% { opacity: 0; } 1% { opacity: 1; transform: scale(1); } 45% { transform: scale(1.28); box-shadow: 0 0 70px #4f7bff, 0 0 0 1px #4f7bff; } 100% { opacity: 1; transform: none; } }
+@keyframes orbitSpin { from { transform: rotate(-90deg); } to { transform: rotate(calc(var(--theta) + 720deg)); } }
+@keyframes ringIn { from { opacity: 0; scale: .8; } to { opacity: 1; scale: 1; } }
+@keyframes ringOut { to { opacity: 0; scale: 1.15; } }
+@keyframes orbIn { from { opacity: 0; scale: 0; } to { opacity: 1; scale: 1; } }
+@keyframes orbHome { from { transform: translateX(.9em); } to { transform: translateX(var(--home)) rotate(calc(-1 * var(--theta))); } }
+@keyframes orbHide { to { opacity: 0; } }
+@keyframes countOut { to { opacity: 0; transform: translate(-50%, 10px); } }
+@keyframes markSettle { from { transform: translateY(var(--settle, 13vh)); } to { transform: none; } }
 @keyframes entryRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes entryFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes signWrite { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
@@ -636,7 +657,7 @@ html[data-loader="on"] .site-header { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .entry *, .entry { animation: none !important; }
-  .entry-count { display: none; }
+  .entry-count, .entry-ring, .entry-orbit { display: none; }
 }
 
 /* ==========================================================================

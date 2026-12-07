@@ -18,7 +18,7 @@ export function EntranceLoader() {
     const root = document.documentElement;
     root.dataset.hydrated = "true";
     if (root.dataset.loader !== "on") return;
-    const t = window.setTimeout(() => enterRef.current?.focus({ preventScroll: true }), 1900);
+    const t = window.setTimeout(() => enterRef.current?.focus({ preventScroll: true }), 3900);
     return () => window.clearTimeout(t);
   }, []);
 
@@ -43,12 +43,17 @@ export function EntranceLoader() {
       <p className="entry-corner tr">Portfolio <span>&rsquo;26</span></p>
 
       <div className="entry-center">
-        <p id="entry-title" className="entry-mark" aria-label="JG, Junry Gallego">
-          <span aria-hidden="true">J</span><span aria-hidden="true">G</span><i aria-hidden="true" />
-        </p>
+        <div className="entry-markwrap">
+          <p id="entry-title" className="entry-mark" aria-label="JG, Junry Gallego">
+            <span aria-hidden="true">J</span><span aria-hidden="true">G</span><i aria-hidden="true" />
+          </p>
+          {/* circular loader: the square dot orbits JG, then lands in its place */}
+          <span className="entry-ring" aria-hidden="true" />
+          <span className="entry-orbit" aria-hidden="true"><span className="entry-orb" /></span>
+          <p className="entry-count" aria-hidden="true">Loading portfolio <b /></p>
+        </div>
         <p id="entry-tag" className="entry-tag">systems that run. <em>stores that sell.</em></p>
         <p className="entry-sign"><span>Junry Jumawan Gallego</span></p>
-        <p className="entry-count" aria-hidden="true">Loading portfolio <b /></p>
         <div className="entry-ctas">
           <button ref={enterRef} type="button" className="entry-btn" onClick={enter}>Enter the Portfolio <span aria-hidden="true">→</span></button>
           <a className="entry-btn ghost" href={profile.resume} target="_blank" rel="noopener noreferrer">See my Resume <span aria-hidden="true">↗</span></a>
