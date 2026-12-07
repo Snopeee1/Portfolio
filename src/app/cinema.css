@@ -144,6 +144,12 @@ html[data-reveal="ready"] [data-reveal]:not([data-in="true"]) { opacity: 0; tran
 .project-brand { height: 72px !important; justify-content: center !important; background: transparent !important; border: 0 !important; border-radius: 10px !important; transition: transform .35s var(--ease-out) !important; }
 .project-brand:hover, .project-brand:focus-visible { transform: translateY(-3px); }
 .project-brand .project-brand-image { background: none !important; padding: 0 !important; border-radius: 0 !important; object-fit: contain !important; }
+/* square logos get more height so they read at the same size as the wide ones */
+.project-brand:is([data-project="geminos"], [data-project="marcozo"]) .project-brand-image { height: 70px !important; }
+/* the three project wordmarks: white text, coloured icon */
+.project-wordmark-iligan-bay > span, .project-wordmark-icybreeze > span, .project-wordmark-rayo-electric > span { color: #fff; }
+.project-wordmark-iligan-bay svg { color: #3fb3d1; }
+.project-wordmark-icybreeze svg { color: #39a9e0; }
 /* the last stat (AU·US·UK) is wider: number on its own line, label under it */
 .op-side li:last-child { grid-template-columns: 1fr; row-gap: 4px; }
 
