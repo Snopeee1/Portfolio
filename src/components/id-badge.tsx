@@ -174,7 +174,7 @@ export function IdBadge({ placement = "about" }: { placement?: "hero" | "about" 
         <path ref={strapRef} className="strap-band" />
         <text className="strap-text" dy="3.5"><textPath href="#strap-path">{STRAP_TEXT}</textPath></text>
       </svg>
-      <div ref={cardRef} className="badge-card" tabIndex={0} role="img" aria-label="ID badge: Junry Jumawan Gallego, full-stack developer, Iligan City, Philippines. Drag it to swing it.">
+      <div ref={cardRef} className="badge-card" tabIndex={0} role="img" aria-label="ID badge: Junry Jumawan Gallego, full-stack developer, 6 years of coding and Shopify experience, Iligan City, Philippines. Drag it to swing it.">
         <span className="badge-clip" aria-hidden="true"><i /></span>
         <div className="badge-top" aria-hidden="true"><b>JG<i>.</i></b><span>Studio pass</span></div>
         <div className="badge-photo" aria-hidden="true">
@@ -185,6 +185,7 @@ export function IdBadge({ placement = "about" }: { placement?: "hero" | "about" 
           <span>Full-stack developer</span>
           <dl>
             <div><dt>ID</dt><dd>JG-2026</dd></div>
+            <div><dt>Code + Shopify</dt><dd>6 years</dd></div>
             <div><dt>Base</dt><dd>Iligan City, PH</dd></div>
             <div><dt>Access</dt><dd>All systems</dd></div>
           </dl>

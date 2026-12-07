@@ -192,6 +192,6 @@ export const faqs = [
   { question: "What can you build for me?", answer: "Web apps, admin dashboards, API integrations, Shopify stores, custom WordPress sites, React Native apps and Figma prototypes. I can start something new or work on what you already have. Each project page says whether it's live, ongoing, a prototype or still in development." },
   { question: "Can you join an existing team or codebase?", answer: "Yes. Most of my Shopify work has been with teams of designers, copywriters and store owners, and I maintain systems I didn't start. I read through what's already there before I change anything." },
   { question: "Can I see one of your private systems?", answer: "Not with real data. Revive Recovery and similar systems hold member and billing records, so this portfolio only shows illustrations. If you need more, I can walk you through it with non-sensitive examples." },
-  { question: "Where are you based?", answer: "Iligan City, Philippines (GMT+8). I work remotely, and I already work with clients in Australia and the UK, so working across time zones is normal for me." },
+  { question: "Where are you based?", answer: "Iligan City, Philippines (GMT+8). I work remotely, and I already work with clients in Australia, the US and the UK, so working across time zones is normal for me." },
   { question: "How do we start?", answer: "Message me with what you need, the platform you're on and your deadline. I'll ask questions until the scope is clear, then tell you what I can do and how long it will take." },
 ];

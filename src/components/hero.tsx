@@ -4,8 +4,8 @@ import { IdBadge } from "./id-badge";
 import { CountUp } from "./count-up";
 
 const stats = [
-  { value: 20, suffix: "+", label: "Projects delivered & contributed to" },
-  { value: 10, suffix: "+", label: "Shopify stores & storefronts" },
+  { value: 50, suffix: "+", label: "Projects delivered & contributed to" },
+  { value: 20, suffix: "+", label: "Shopify stores & storefronts" },
   { value: 39, suffix: "", label: "Anytime Fitness clubs supported" },
 ];
 
@@ -41,7 +41,7 @@ export function Hero() {
           <p className="side-intro" data-intro="7.2" data-mode="text"><Sparkle size={14} /> The numbers<br />so far.</p>
           <ul>
             {stats.map(s => <li key={s.label} data-intro="7.5" data-label="Stat"><strong className="display"><CountUp value={s.value} suffix={s.suffix} /></strong><span>{s.label}</span></li>)}
-            <li data-intro="7.5" data-label="Stat"><strong className="display">AU<em>·</em>UK</strong><span>Countries I build systems for</span></li>
+            <li data-intro="7.5" data-label="Stat"><strong className="display">AU<em>·</em>US<em>·</em>UK</strong><span>Countries I build systems for</span></li>
           </ul>
         </aside>
       </div>

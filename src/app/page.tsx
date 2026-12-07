@@ -34,12 +34,12 @@ const journey = [
   { when: "Now", title: "Software Developer & Administrator", where: "Revive Recovery for Anytime Fitness · SEB Group & JYM Group · AU / UK" },
   { when: "2023 →", title: "Shopify developer", where: "Freelance and team projects: themes, store setup, integrations" },
   { when: "Before", title: "Junior developer", where: "My first developer job after teaching myself" },
-  { when: "Start", title: "Learning to code", where: "During the pandemic, from YouTube tutorials and a lot of practice" },
+  { when: "2020", title: "Learning to code", where: "During the pandemic, from YouTube tutorials and a lot of practice" },
 ];
 
 const wins = [
   { title: "Revive Recovery supporting 39 clubs", meta: "Anytime Fitness · Australia & UK" },
-  { title: "10+ Shopify stores and storefronts", meta: "Freelance and team contracts" },
+  { title: "20+ Shopify stores and storefronts", meta: "Freelance and team contracts" },
   { title: "Motovan supplier data mapped to Shopify", meta: "API integration & data validation" },
   { title: "PetMate: 33 screens and a mobile prototype", meta: "Figma · React Native · Expo" },
 ];
@@ -149,7 +149,7 @@ export default function Home() {
           <p className="tag"><span>04</span> About me</p>
           <h2 className="display" data-build data-mode="text">Self-taught.<br /><em className="serif">Still learning.</em></h2>
           <div className="about-copy">
-            <p data-build data-mode="text">I&apos;m Junry. I started learning to code during the pandemic, mostly from YouTube, and studied programming before I moved into Shopify work. My first job in tech was as a junior developer.</p>
+            <p data-build data-mode="text">I&apos;m Junry. I started learning to code during the pandemic, six years ago, mostly from YouTube, and studied programming before I moved into Shopify work. My first job in tech was as a junior developer.</p>
             <p data-build data-mode="text">Now I work as a Software Developer &amp; Administrator on Revive Recovery for Anytime Fitness gym groups in Australia and the UK. I also take Shopify and web projects, freelance and with teams. Most projects use something I haven&apos;t used before, so I keep learning as I go.</p>
           </div>
         </div>
