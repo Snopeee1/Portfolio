@@ -5,8 +5,8 @@ import { useEffect, useRef } from "react";
 
 /* A conference-style ID badge hanging from a lanyard. The strap is a small
    verlet rope (fixed anchor at the top) and the card is one more rigid link,
-   so it swings like a real badge: grab it and throw it, scrolling nudges it,
-   and a light breeze keeps it moving. Physics only runs while it is on
+   so it swings like a real badge when you grab and throw it, then settles
+   back to hanging straight. Scrolling does not move it. Physics only runs while it is on
    screen; reduced-motion users get a still badge. */
 
 const SEGMENTS = 9;
@@ -42,7 +42,6 @@ export function IdBadge({ placement = "about" }: { placement?: "hero" | "about" 
     measure();
 
     let drag: { id: number; ox: number; oy: number; x: number; y: number } | null = null;
-    let t = 0;
 
     const constrain = (a: P, b: P, len: number, pinA: boolean, pinB: boolean) => {
       const dx = b.x - a.x, dy = b.y - a.y;
@@ -56,15 +55,13 @@ export function IdBadge({ placement = "about" }: { placement?: "hero" | "about" 
     };
 
     const step = () => {
-      t += 1;
       const last = pts.length - 1;
-      const breeze = Math.sin(t / 95) * .035 + Math.sin(t / 37) * .015;
       for (let i = 1; i <= last; i++) {
         const p = pts[i];
         if (drag && i === last) continue;
-        const vx = (p.x - p.px) * .985, vy = (p.y - p.py) * .985;
+        const vx = (p.x - p.px) * .975, vy = (p.y - p.py) * .975;
         p.px = p.x; p.py = p.y;
-        p.x += vx + (i === last ? breeze : 0);
+        p.x += vx;
         p.y += vy + .55;
       }
       if (drag) {
@@ -100,7 +97,7 @@ export function IdBadge({ placement = "about" }: { placement?: "hero" | "about" 
 
     if (reduced) { for (let i = 0; i < 200; i++) step(); render(); return; }
 
-    let raf = 0, visible = false, scrollY = window.scrollY;
+    let raf = 0, visible = false;
     const loop = () => { raf = 0; if (!visible || document.hidden) return; step(); render(); raf = requestAnimationFrame(loop); };
     const start = () => { if (!raf) raf = requestAnimationFrame(loop); };
     for (let i = 0; i < 120; i++) step();
@@ -134,14 +131,6 @@ export function IdBadge({ placement = "about" }: { placement?: "hero" | "about" 
       c.px = c.x - (Math.random() > .5 ? 14 : -14);
       start();
     };
-    const onScroll = () => {
-      const dy = window.scrollY - scrollY;
-      scrollY = window.scrollY;
-      if (!visible) return;
-      const c = pts[pts.length - 1];
-      c.px -= Math.max(-6, Math.min(6, dy * .08));
-      c.py += Math.max(-4, Math.min(4, dy * .05));
-    };
     const onResize = () => { measure(); for (let i = 0; i < 120; i++) step(); render(); };
 
     card.addEventListener("pointerdown", down);
@@ -149,7 +138,6 @@ export function IdBadge({ placement = "about" }: { placement?: "hero" | "about" 
     card.addEventListener("pointerup", up);
     card.addEventListener("pointercancel", up);
     card.addEventListener("keydown", key);
-    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", start);
     return () => {
@@ -160,7 +148,6 @@ export function IdBadge({ placement = "about" }: { placement?: "hero" | "about" 
       card.removeEventListener("pointerup", up);
       card.removeEventListener("pointercancel", up);
       card.removeEventListener("keydown", key);
-      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", start);
     };
