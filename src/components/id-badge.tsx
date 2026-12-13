@@ -6,42 +6,65 @@ import { useEffect, useRef } from "react";
 /* A conference-style ID badge hanging from a lanyard. The strap is a small
    verlet rope (fixed anchor at the top) and the card is one more rigid link,
    so it swings like a real badge when you grab and throw it, then settles
-   back to hanging straight. Scrolling does not move it. Physics only runs while it is on
-   screen; reduced-motion users get a still badge. */
+   back to hanging straight. Scrolling does not move it. The card also tilts
+   in 3D toward the pointer, with a light sheen that follows the tilt.
+
+   placement="intro" is the entrance screen: the lanyard drops in from the
+   top, the card builds itself, and a click/tap (not a drag) calls onActivate.
+   Setting data-frozen on the stage stops the physics so the entrance screen
+   can fly the card into the hero.
+
+   Physics only runs while the badge is on screen; reduced-motion users get a
+   still badge. */
 
 const SEGMENTS = 9;
 const STRAP_TEXT = "JUNRY GALLEGO ✦ BUILT TO SHIP ✦ ".repeat(6);
 
 type P = { x: number; y: number; px: number; py: number };
+type Placement = "hero" | "about" | "intro";
 
-export function IdBadge({ placement = "about" }: { placement?: "hero" | "about" }) {
+export function IdBadge({ placement = "about", onActivate }: { placement?: Placement; onActivate?: () => void }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const strapRef = useRef<SVGPathElement>(null);
   const strapTextRef = useRef<SVGPathElement>(null);
+  const activateRef = useRef(onActivate);
+  useEffect(() => { activateRef.current = onActivate; }, [onActivate]);
 
   useEffect(() => {
     const stage = stageRef.current, card = cardRef.current, strap = strapRef.current, strapText = strapTextRef.current;
     if (!stage || !card || !strap || !strapText) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const intro = placement === "intro";
 
     let W = 0, H = 0, cardW = 0, cardH = 0, seg = 0, link = 0, ax = 0;
     let pts: P[] = [];
-    const measure = () => {
+    const measure = (dropIn = false) => {
       W = stage.clientWidth; H = stage.clientHeight;
       cardW = card.offsetWidth; cardH = card.offsetHeight;
-      const strapLen = Math.min(300, Math.max(150, H - cardH - 40));
+      const strapLen = intro
+        ? Math.min(260, Math.max(60, H * .45 - cardH * .5 - 6))
+        : Math.min(300, Math.max(150, H - cardH - 40));
       seg = strapLen / SEGMENTS;
       link = cardH / 2 + 6; // clip to card centre
       ax = W / 2;
+      /* drop in: start the whole lanyard above the screen, a little to one side */
+      const lift = dropIn ? strapLen + cardH + 80 : 0;
+      const side = dropIn ? cardW * .7 : 0;
       pts = [];
-      for (let i = 0; i <= SEGMENTS; i++) pts.push({ x: ax, y: i * seg, px: ax, py: i * seg });
-      const cy = strapLen + link;
-      pts.push({ x: ax, y: cy, px: ax, py: cy });
+      for (let i = 0; i <= SEGMENTS; i++) {
+        const y = i * seg - lift * (i / SEGMENTS), x = ax + side * (i / SEGMENTS);
+        pts.push({ x, y, px: x, py: y });
+      }
+      const cy = strapLen + link - lift, cx = ax + side;
+      pts.push({ x: cx, y: cy, px: cx, py: cy });
     };
-    measure();
+    measure(intro && !reduced);
 
-    let drag: { id: number; ox: number; oy: number; x: number; y: number } | null = null;
+    let drag: { id: number; ox: number; oy: number; x: number; y: number; sx: number; sy: number; t: number; moved: boolean } | null = null;
+    /* 3D tilt toward the pointer, eased */
+    const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
+    let frame = 0;
 
     const constrain = (a: P, b: P, len: number, pinA: boolean, pinB: boolean) => {
       const dx = b.x - a.x, dy = b.y - a.y;
@@ -76,8 +99,16 @@ export function IdBadge({ placement = "about" }: { placement?: "hero" | "about" 
         /* keep the card inside the stage so it can't be flung off-screen */
         const c = pts[last];
         c.x = Math.min(W - cardW * .45, Math.max(cardW * .45, c.x));
-        c.y = Math.min(H - cardH * .5 - 8, Math.max(cardH * .3, c.y));
+        c.y = Math.min(H - cardH * .5 - 8, c.y);
+        if (drag) c.y = Math.max(cardH * .3, c.y);
       }
+      /* tilt: follow the pointer; on the intro, a slow idle turn so it reads as 3D on touch screens too */
+      frame += 1;
+      const idle = intro && !drag && tilt.tx === 0 && tilt.ty === 0;
+      const gx = idle ? Math.sin(frame / 70) * 9 : tilt.tx;
+      const gy = idle ? Math.sin(frame / 110) * 4 : tilt.ty;
+      tilt.x += (gx - tilt.x) * .12;
+      tilt.y += (gy - tilt.y) * .12;
     };
 
     const render = () => {
@@ -91,42 +122,71 @@ export function IdBadge({ placement = "about" }: { placement?: "hero" | "about" 
       d += ` L ${clip.x.toFixed(1)} ${clip.y.toFixed(1)}`;
       strap.setAttribute("d", d);
       strapText.setAttribute("d", d);
-      card.style.transform = `translate3d(${(c.x - cardW / 2).toFixed(1)}px, ${(c.y - cardH / 2).toFixed(1)}px, 0) rotate(${(-angle).toFixed(4)}rad)`;
-      card.style.setProperty("--tilt", (-angle * 57.3).toFixed(1));
+      card.style.transform = `translate3d(${(c.x - cardW / 2).toFixed(1)}px, ${(c.y - cardH / 2).toFixed(1)}px, 0) rotate(${(-angle).toFixed(4)}rad) rotateY(${tilt.x.toFixed(2)}deg) rotateX(${tilt.y.toFixed(2)}deg)`;
+      card.style.setProperty("--tilt", (-angle * 57.3 + tilt.x).toFixed(1));
+      card.style.setProperty("--rx", tilt.x.toFixed(2));
+      card.style.setProperty("--ry", tilt.y.toFixed(2));
     };
 
-    if (reduced) { for (let i = 0; i < 200; i++) step(); render(); return; }
+    if (reduced) {
+      for (let i = 0; i < 200; i++) step();
+      render();
+      card.dataset.live = "true";
+      const key = (e: KeyboardEvent) => { if (intro && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); activateRef.current?.(); } };
+      const click = () => { if (intro) activateRef.current?.(); };
+      card.addEventListener("keydown", key);
+      card.addEventListener("click", click);
+      return () => { card.removeEventListener("keydown", key); card.removeEventListener("click", click); };
+    }
 
     let raf = 0, visible = false;
-    const loop = () => { raf = 0; if (!visible || document.hidden) return; step(); render(); raf = requestAnimationFrame(loop); };
+    const loop = () => {
+      raf = 0;
+      if (!visible || document.hidden || stage.dataset.frozen) return;
+      step(); render();
+      raf = requestAnimationFrame(loop);
+    };
     const start = () => { if (!raf) raf = requestAnimationFrame(loop); };
-    for (let i = 0; i < 120; i++) step();
+    if (!intro) for (let i = 0; i < 120; i++) step();
     render();
+    card.dataset.live = "true";
 
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }, { rootMargin: "120px" });
     io.observe(stage);
 
     const toLocal = (e: PointerEvent) => { const r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    const aim = (e: PointerEvent) => {
+      const r = card.getBoundingClientRect();
+      const nx = ((e.clientX - r.left) / r.width - .5) * 2, ny = ((e.clientY - r.top) / r.height - .5) * 2;
+      tilt.tx = Math.max(-1, Math.min(1, nx)) * 16;
+      tilt.ty = Math.max(-1, Math.min(1, -ny)) * 11;
+    };
     const down = (e: PointerEvent) => {
       const p = toLocal(e), c = pts[pts.length - 1];
-      drag = { id: e.pointerId, ox: p.x - c.x, oy: p.y - c.y, x: c.x, y: c.y };
+      drag = { id: e.pointerId, ox: p.x - c.x, oy: p.y - c.y, x: c.x, y: c.y, sx: e.clientX, sy: e.clientY, t: performance.now(), moved: false };
       card.setPointerCapture(e.pointerId);
       card.dataset.grab = "true";
       start();
     };
     const move = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") aim(e);
       if (!drag || e.pointerId !== drag.id) return;
+      if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6) drag.moved = true;
       const p = toLocal(e);
       drag.x = p.x - drag.ox; drag.y = p.y - drag.oy;
     };
     const up = (e: PointerEvent) => {
       if (!drag || e.pointerId !== drag.id) return;
+      const wasClick = !drag.moved && performance.now() - drag.t < 450 && e.type === "pointerup";
       drag = null;
       delete card.dataset.grab;
+      if (intro && wasClick) activateRef.current?.();
     };
+    const leave = () => { tilt.tx = 0; tilt.ty = 0; };
     const key = (e: KeyboardEvent) => {
       if (e.key !== "Enter" && e.key !== " ") return;
       e.preventDefault();
+      if (intro) { activateRef.current?.(); return; }
       const c = pts[pts.length - 1];
       c.px = c.x - (Math.random() > .5 ? 14 : -14);
       start();
@@ -137,6 +197,7 @@ export function IdBadge({ placement = "about" }: { placement?: "hero" | "about" 
     card.addEventListener("pointermove", move);
     card.addEventListener("pointerup", up);
     card.addEventListener("pointercancel", up);
+    card.addEventListener("pointerleave", leave);
     card.addEventListener("keydown", key);
     window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", start);
@@ -147,25 +208,32 @@ export function IdBadge({ placement = "about" }: { placement?: "hero" | "about" 
       card.removeEventListener("pointermove", move);
       card.removeEventListener("pointerup", up);
       card.removeEventListener("pointercancel", up);
+      card.removeEventListener("pointerleave", leave);
       card.removeEventListener("keydown", key);
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", start);
     };
-  }, []);
+  }, [placement]);
+
+  const stageClass = placement === "hero" ? "badge-stage badge-hero" : placement === "intro" ? "badge-stage badge-intro" : "badge-stage";
+  const stageAttrs = placement === "hero" ? { "data-intro": "3", "data-label": "Badge · ID" } : placement === "about" ? { "data-build": "", "data-label": "Badge · ID" } : {};
+  const label = "ID badge: Junry Jumawan Gallego, full-stack developer, 6 years of coding and Shopify experience, Iligan City, Philippines.";
+  const strapId = `strap-path-${placement}`;
 
   return (
-    <div ref={stageRef} className={placement === "hero" ? "badge-stage badge-hero" : "badge-stage"}
-      {...(placement === "hero" ? { "data-intro": "3" } : { "data-build": "" })} data-label="Badge · ID">
+    <div ref={stageRef} className={stageClass} {...stageAttrs}>
       <svg className="badge-strap" aria-hidden="true">
-        <defs><path id="strap-path" ref={strapTextRef} /></defs>
+        <defs><path id={strapId} ref={strapTextRef} /></defs>
         <path ref={strapRef} className="strap-band" />
-        <text className="strap-text" dy="3.5"><textPath href="#strap-path">{STRAP_TEXT}</textPath></text>
+        <text className="strap-text" dy="3.5"><textPath href={`#${strapId}`}>{STRAP_TEXT}</textPath></text>
       </svg>
-      <div ref={cardRef} className="badge-card" tabIndex={0} role="img" aria-label="ID badge: Junry Jumawan Gallego, full-stack developer, 6 years of coding and Shopify experience, Iligan City, Philippines. Drag it to swing it.">
+      <div ref={cardRef} className="badge-card" tabIndex={0}
+        role={placement === "intro" ? "button" : "img"}
+        aria-label={placement === "intro" ? `Enter the portfolio. ${label}` : `${label} Drag it to swing it.`}>
         <span className="badge-clip" aria-hidden="true"><i /></span>
         <div className="badge-top" aria-hidden="true"><b>JG<i>.</i></b><span>ID pass</span></div>
         <div className="badge-photo" aria-hidden="true">
-          <Image src="/profile/junry-gallego-crossed-arms.png" alt="" width={300} height={300} sizes="240px" draggable={false} preload={placement === "hero"} />
+          <Image src="/profile/junry-gallego-crossed-arms.png" alt="" width={300} height={300} sizes="290px" draggable={false} preload={placement !== "about"} />
         </div>
         <div className="badge-info" aria-hidden="true">
           <strong>Junry J. Gallego</strong>
@@ -181,9 +249,11 @@ export function IdBadge({ placement = "about" }: { placement?: "hero" | "about" 
           {[3, 1, 2, 1, 1, 3, 2, 1, 3, 1, 1, 2, 3, 1, 2, 2, 1, 3, 1, 2, 1, 1, 3, 2, 1, 2, 3, 1].map((w, i) => <i key={i} style={{ width: w * 1.6 }} />)}
           <small>0402 · 2026 · AU UK PH</small>
         </div>
+        <span className="badge-holo" aria-hidden="true" />
         <span className="badge-sheen" aria-hidden="true" />
+        {placement === "intro" && <span className="badge-scan" aria-hidden="true"><i /><b>Access granted</b></span>}
       </div>
-      <p className="badge-hint" aria-hidden="true">drag me ↗</p>
+      {placement !== "intro" && <p className="badge-hint" aria-hidden="true">drag me ↗</p>}
     </div>
   );
 }

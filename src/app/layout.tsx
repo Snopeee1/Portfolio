@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "Junry Jumawan Gallego — Full-Stack Software & Shopify Developer", description },
 };
 /* Set before first paint so the hero starts "unbuilt" instead of flashing in. */
-const studioFlag = "try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.dataset.studio='on';if(location.pathname==='/'){d.dataset.loader='on';setTimeout(function(){if(!d.dataset.hydrated)delete d.dataset.loader},9000)}}catch(e){}";
+const studioFlag = "try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.dataset.studio='on';var seen=false;try{seen=!!sessionStorage.getItem('jg-entered')}catch(e){}if(location.pathname==='/'&&!seen){d.dataset.loader='on';setTimeout(function(){if(!d.dataset.hydrated)delete d.dataset.loader},9000)}}catch(e){}";
 export const viewport: Viewport = { themeColor: "#06080f", colorScheme: "dark" };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en" data-scroll-behavior="smooth" className={`${manrope.variable} ${plexMono.variable} ${anton.variable} ${serif.variable}`} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: studioFlag }} /></head><body suppressHydrationWarning><a className="skip-link" href="#main">Skip to content</a><SiteHeader />{children}<SiteFooter /><StudioDirector /></body></html>;

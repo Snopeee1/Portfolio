@@ -90,7 +90,7 @@ const IDLE_TARGETS = [
   ".wins li", ".timeline li", ".faq-items details", ".contact-rows a", ".project-card", ".op-side li",
   ".about-col", ".quote-card", ".spot-copy h2", ".op-name",
 ].join(",");
-const ENTRY_IDLE = ".entry-tag, .entry-sign, .entry-btn, .entry-corner, .entry-mark";
+const ENTRY_IDLE = ".entry-corner, .entry-hint, .entry-resume";
 
 const ARROW = '<svg width="20" height="20" viewBox="0 0 18 18"><path d="M2 1.5 16 7.4 9.6 9.4 7.2 16 2 1.5Z" fill="currentColor" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 const BEAM = '<svg width="14" height="22" viewBox="0 0 14 22"><path d="M3 1.5h3l1 1 1-1h3M3 20.5h3l1-1 1 1h3M7 2.5v17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -321,6 +321,7 @@ export function StudioDirector() {
         for (let w = 0; blocked(el) && w < 3000 && alive; w += 50) await later(50);
         const c = await waitCursor(4000);
         if (!c) { el.dataset.built = el.dataset.mode === "text" ? "typed" : "true"; return; }
+        if (el.dataset.built) { release(c, c.job); return; }
         await build(el, c, (el.dataset.mode as Mode) || "block", mobile);
       })());
       await Promise.all(jobs);
@@ -331,13 +332,16 @@ export function StudioDirector() {
        when the loader reaches 100% the cursors gather at the JG dot, then
        type the tagline, name and corner notes and drag out the buttons */
     const runEntry = async () => {
-      await later(Math.max(0, 3500 - performance.now()));
+      /* start once the ID has dropped in and mostly built itself */
+      for (let w = 0; alive && !document.querySelector(".badge-intro .badge-card[data-live]") && w < 6000; w += 80) await later(80);
+      await later(1500);
       if (!alive || root.dataset.loader !== "on") return;
       const targets = Array.from(document.querySelectorAll<HTMLElement>(".entry [data-ebuild]:not([data-built])"))
         .sort((a, b) => Number(a.dataset.ebuild) - Number(b.dataset.ebuild));
-      const dot = document.querySelector(".entry-mark i")?.getBoundingClientRect();
-      const cx = dot ? dot.left + dot.width / 2 + window.scrollX : vw() / 2;
-      const cy = dot ? dot.top + dot.height / 2 + window.scrollY : window.scrollY + window.innerHeight / 2;
+      /* the cursors gather just under the ID, then go build the notes around it */
+      const badge = document.querySelector(".badge-intro .badge-card")?.getBoundingClientRect();
+      const cx = badge ? badge.left + badge.width / 2 + window.scrollX : vw() / 2;
+      const cy = badge ? badge.bottom + 30 + window.scrollY : window.scrollY + window.innerHeight * .75;
       const held = cursors.map(c => claim(c, false));
       cursors.forEach((c, i) => {
         place(c, cx + Math.cos(i * 1.1) * 30 + rand(-6, 6), cy + Math.sin(i * 1.1) * 24 + rand(-6, 6));
@@ -354,7 +358,6 @@ export function StudioDirector() {
       })());
       await Promise.all(jobs);
       if (root.dataset.loader !== "on") return;
-      document.querySelector<HTMLElement>(".entry-btn")?.focus({ preventScroll: true });
       /* step away from the text so the screen reads clean */
       cursors.forEach(c => { if (!c.busy) void wander(c); });
     };
