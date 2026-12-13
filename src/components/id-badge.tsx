@@ -38,6 +38,7 @@ export function IdBadge({ placement = "about", onActivate }: { placement?: Place
     const intro = placement === "intro";
 
     let W = 0, H = 0, cardW = 0, cardH = 0, seg = 0, link = 0, ax = 0;
+    let lift = 0, side = 0, lowering = 1;
     let pts: P[] = [];
     const measure = (dropIn = false) => {
       W = stage.clientWidth; H = stage.clientHeight;
@@ -48,12 +49,15 @@ export function IdBadge({ placement = "about", onActivate }: { placement?: Place
       seg = strapLen / SEGMENTS;
       link = cardH / 2 + 6; // clip to card centre
       ax = W / 2;
-      /* drop in: start the whole lanyard above the screen, a little to one side */
-      const lift = dropIn ? strapLen + cardH + 80 : 0;
-      const side = dropIn ? cardW * .7 : 0;
+      /* drop in: the whole badge starts hanging straight, above the screen and a
+         little to one side; the top of the lanyard is then lowered into place
+         (see "lowering" below), so the card swings in but always stays below its clip */
+      lift = dropIn ? strapLen + cardH + 60 : 0;
+      side = dropIn ? Math.max(0, Math.min(cardW * .6, W * .5 - cardW * .55)) : 0;
+      lowering = dropIn ? 0 : 1;
       pts = [];
       for (let i = 0; i <= SEGMENTS; i++) {
-        const y = i * seg - lift * (i / SEGMENTS), x = ax + side * (i / SEGMENTS);
+        const y = i * seg - lift, x = ax + side;
         pts.push({ x, y, px: x, py: y });
       }
       const cy = strapLen + link - lift, cx = ax + side;
@@ -66,9 +70,12 @@ export function IdBadge({ placement = "about", onActivate }: { placement?: Place
     const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
     let frame = 0;
 
-    const constrain = (a: P, b: P, len: number, pinA: boolean, pinB: boolean) => {
+    /* rope: a lanyard can only pull, never push, so it can't balance upside down.
+       The card link (clip to card centre) stays rigid. */
+    const constrain = (a: P, b: P, len: number, pinA: boolean, pinB: boolean, rope = false) => {
       const dx = b.x - a.x, dy = b.y - a.y;
       const d = Math.hypot(dx, dy) || 0.001;
+      if (rope && d <= len) return;
       const diff = (d - len) / d;
       if (pinA && pinB) return;
       if (pinA) { b.x -= dx * diff; b.y -= dy * diff; return; }
@@ -92,15 +99,24 @@ export function IdBadge({ placement = "about", onActivate }: { placement?: Place
         c.px = c.x; c.py = c.y;
         c.x = drag.x; c.y = drag.y;
       }
+      /* lowering the lanyard on the intro: ease the anchor from above the screen to the top edge */
+      let anchorX = ax, anchorY = 0;
+      if (lowering < 1) {
+        lowering = Math.min(1, lowering + 1 / 55);
+        const e = 1 - Math.pow(1 - lowering, 3);
+        anchorX = ax + side * (1 - e);
+        anchorY = -lift * (1 - e);
+      }
       for (let k = 0; k < 14; k++) {
-        pts[0].x = ax; pts[0].y = 0;
-        for (let i = 0; i < SEGMENTS; i++) constrain(pts[i], pts[i + 1], seg, i === 0, false);
+        pts[0].x = anchorX; pts[0].y = anchorY;
+        for (let i = 0; i < SEGMENTS; i++) constrain(pts[i], pts[i + 1], seg, i === 0, false, true);
         constrain(pts[SEGMENTS], pts[last], link, false, !!drag);
-        /* keep the card inside the stage so it can't be flung off-screen */
-        const c = pts[last];
-        c.x = Math.min(W - cardW * .45, Math.max(cardW * .45, c.x));
-        c.y = Math.min(H - cardH * .5 - 8, c.y);
-        if (drag) c.y = Math.max(cardH * .3, c.y);
+        /* while dragging, keep the card inside the stage so it can't be pulled off-screen */
+        if (drag) {
+          const c = pts[last];
+          c.x = Math.min(W - cardW * .45, Math.max(cardW * .45, c.x));
+          c.y = Math.min(H - cardH * .5 - 8, Math.max(cardH * .3, c.y));
+        }
       }
       /* tilt: follow the pointer; on the intro, a slow idle turn so it reads as 3D on touch screens too */
       frame += 1;
