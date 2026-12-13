@@ -90,7 +90,7 @@ const IDLE_TARGETS = [
   ".wins li", ".timeline li", ".faq-items details", ".contact-rows a", ".project-card", ".op-side li",
   ".about-col", ".quote-card", ".spot-copy h2", ".op-name",
 ].join(",");
-const ENTRY_IDLE = ".entry-corner, .entry-hint, .entry-resume";
+const ENTRY_IDLE = ".entry-corner, .entry-hint";
 
 const ARROW = '<svg width="20" height="20" viewBox="0 0 18 18"><path d="M2 1.5 16 7.4 9.6 9.4 7.2 16 2 1.5Z" fill="currentColor" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 const BEAM = '<svg width="14" height="22" viewBox="0 0 14 22"><path d="M3 1.5h3l1 1 1-1h3M3 20.5h3l1-1 1 1h3M7 2.5v17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';

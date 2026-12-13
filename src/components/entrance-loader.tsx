@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { profile } from "@/data/portfolio";
 import { IdBadge } from "./id-badge";
 
 /* Entrance on the home page: the ID badge drops in on its lanyard and builds
@@ -12,7 +11,7 @@ import { IdBadge } from "./id-badge";
 
    The pre-paint script in layout.tsx sets html[data-loader="on"] (once per
    visit session), so the screen is up from the first frame. The corner notes,
-   hint and résumé link are built by the cursors in StudioDirector
+   hint are built by the cursors in StudioDirector
    ([data-ebuild]), with a CSS failsafe. If scripts never run, the pre-paint
    script lifts the screen on its own. */
 
@@ -71,7 +70,7 @@ export function EntranceLoader() {
     const onWheel = (e: WheelEvent) => { if (Math.abs(e.deltaY) > 24) enter(); };
     let touchY: number | null = null;
     const onTouchStart = (e: TouchEvent) => {
-      touchY = (e.target as Element).closest(".badge-card, a") ? null : e.touches[0].clientY;
+      touchY = (e.target as Element).closest(".badge-card") ? null : e.touches[0].clientY;
     };
     const onTouchMove = (e: TouchEvent) => { if (touchY !== null && touchY - e.touches[0].clientY > 50) { touchY = null; enter(); } };
     const onKey = (e: KeyboardEvent) => {
@@ -102,7 +101,6 @@ export function EntranceLoader() {
 
       <div className="entry-foot">
         <p className="entry-hint" data-ebuild="1" data-mode="text"><i aria-hidden="true" /><span className="on-hover">Click the ID to enter</span><span className="on-touch">Tap the ID to enter</span></p>
-        <a className="entry-resume" data-ebuild="2" data-label="Link" href={profile.resume} target="_blank" rel="noopener noreferrer">See my Resume <span aria-hidden="true">↗</span></a>
       </div>
 
       <p className="entry-corner bl" data-ebuild="3" data-mode="text">Full-stack · Shopify · Systems</p>
