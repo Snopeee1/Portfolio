@@ -919,3 +919,4 @@ html[data-loader="on"] .sd-layer { z-index: 120; }
 .project-brand:is([data-project="dodo-chocolates"], [data-project="nipnu"]) .project-brand-image { height: 70px !important; }
 .contact-left h2.display { line-height: .95; }
 .form-feedback { color: var(--ice) !important; }
+.reel-rail button { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; }
