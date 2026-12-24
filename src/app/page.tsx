@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Activity, ArrowUpRight, CheckCircle2, Database, FileCheck2, FileText, LayoutDashboard, Mail, MapPin, MessageCircle, Phone, Plus, ShieldCheck, Upload, Users } from "lucide-react";
+import { ArrowUpRight, FileCheck2, FileText, Mail, MapPin, MessageCircle, Phone, Plus, ShieldCheck, Upload, Users } from "lucide-react";
 import { Hero } from "@/components/hero";
 import { ProjectMarquee } from "@/components/project-marquee";
 import { ToolLogo } from "@/components/tool-logo";
@@ -12,8 +12,8 @@ import { WorkReel } from "@/components/work-reel";
 import { WorkIndex } from "@/components/work-index";
 import { Services } from "@/components/services";
 import { LocalTime } from "@/components/local-time";
+import { RecoveryDemo } from "@/components/recovery-demo";
 import { DataFlow } from "@/components/data-flow";
-import { CountUp } from "@/components/count-up";
 import { faqs, profile, projects } from "@/data/portfolio";
 import { allTools, toolGroups } from "@/data/tools";
 
@@ -44,7 +44,7 @@ export default function Home() {
     <RevealObserver />
     <Hero />
 
-    <div className="ticker" aria-label="What I work on">
+    <div className="ticker" role="img" aria-label="What I work on">
       <div className="ticker-track">{[...ticker, ...ticker, ...ticker].map((t, i) => <span key={i}>{t}<i>✦</i></span>)}</div>
     </div>
 
@@ -78,20 +78,7 @@ export default function Home() {
           </ul>
           <Link href="/work/revive-recovery-australia" className="btn btn-glow">Read the case study <ArrowUpRight size={16} /></Link>
         </div>
-        <div className="spot-mock" data-reveal data-build data-label="Frame · Dashboard" style={{ ["--d" as string]: 1 }} aria-hidden="true">
-          <div className="mock-chrome"><i /><i /><i /><span>revive · admin workspace</span><b>Demo data</b></div>
-          <div className="mock-body">
-            <aside><strong><Activity size={15} /> revive</strong><span className="on"><LayoutDashboard size={13} /> Overview</span><span><Users size={13} /> Members</span><span><Activity size={13} /> Recovery</span><span><FileCheck2 size={13} /> Reports</span><span><Upload size={13} /> Imports</span></aside>
-            <div className="mk-main">
-              <div className="m-stat"><span>Rows validated</span><strong><CountUp value={12480} /></strong></div>
-              <div className="m-stat"><span>Open cases</span><strong><CountUp value={342} /></strong></div>
-              <div className="m-stat accent"><span>Follow-ups done</span><strong><CountUp value={96} suffix="%" /></strong></div>
-              <div className="m-chart"><span>Recovery activity · 12 weeks</span><div>{[34, 48, 41, 60, 55, 72, 66, 84, 77, 92, 88, 100].map((v, i) => <i key={i} style={{ ["--h" as string]: v / 100, ["--i" as string]: i }} />)}</div></div>
-              <div className="m-log"><span><Database size={12} /> import.log</span><code><b>✓</b> match members → accounts</code><code><b>✓</b> dedupe 214 records</code><code className="warn"><b>!</b> flag 18 mismatched</code><code><b>✓</b> commit → postgres</code></div>
-            </div>
-          </div>
-          <div className="mock-toast"><CheckCircle2 size={15} /> Import committed · audit logged</div>
-        </div>
+        <div className="spot-demo" data-reveal style={{ ["--d" as string]: 1 }}><RecoveryDemo /></div>
       </div>
       <div className="container spot-flow" data-reveal>
         <h3 className="display" data-build data-mode="text">How the data <em className="serif">moves.</em></h3>

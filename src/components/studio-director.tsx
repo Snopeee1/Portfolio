@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { useCalm } from "./motion-toggle";
 
 /* "Studio" layer: a small team of design-tool cursors that build the page in
    front of the visitor, like a Figma file being made live.
@@ -54,11 +55,9 @@ const AUTO: [string, Mode, string?, boolean?][] = [
   [".spot-lede", "text"],
   [".spot-features > li", "block", "Feature"],
   [".spot-copy .btn", "block", "Button"],
-  [".mock-chrome", "block", "Bar"],
-  [".m-stat", "block", "Stat"],
-  [".m-chart", "block", "Chart"],
-  [".m-log", "block", "Log"],
-  [".mock-toast", "block", "Toast", true],
+  [".rd-bar", "block", "Bar"],
+  [".rd-row", "block", "Row · Member"],
+  [".rd-foot", "block", "Actions"],
   [".about-block > h3", "text"],
   [".idea-steps > li", "block", "Step"],
   [".quote-card > *", "block"],
@@ -76,7 +75,7 @@ const AUTO: [string, Mode, string?, boolean?][] = [
 ];
 
 const IDLE_TARGETS = [
-  ".sec-head h2", ".opening .btn", ".contact .btn", ".chip", ".svc-row", ".flow-node", ".m-stat", ".tool-list > article",
+  ".sec-head h2", ".opening .btn", ".contact .btn", ".chip", ".svc-row", ".flow-node", ".tool-list > article",
   ".timeline li", ".faq-items details", ".contact-rows a", ".project-card", ".op-side li",
   ".idea-steps li", ".quote-card", ".spot-copy h2", ".op-name",
 ].join(",");
@@ -93,6 +92,7 @@ const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 export function StudioDirector() {
   const layerRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+  const calm = useCalm();
 
   useEffect(() => {
     const layer = layerRef.current;
@@ -109,7 +109,8 @@ export function StudioDirector() {
       delete root.dataset.sd;
       revealAll();
     };
-    if (reduced || root.dataset.simple === "true") { simpleMode(); return; }
+    if (reduced || calm || root.dataset.simple === "true") { layer.innerHTML = ""; simpleMode(); return; }
+    root.dataset.studio = "on";
 
     let alive = true;
     const timers: number[] = [];
@@ -520,7 +521,7 @@ export function StudioDirector() {
         el.dataset.built = el.dataset.built === "typing" ? "typed" : "true";
       });
     };
-  }, [pathname]);
+  }, [pathname, calm]);
 
   return <div ref={layerRef} className="sd-layer" aria-hidden="true" />;
 }

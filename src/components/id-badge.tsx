@@ -159,6 +159,8 @@ export function IdBadge({ placement = "about", onActivate }: { placement?: Place
     const loop = () => {
       raf = 0;
       if (!visible || document.hidden || stage.dataset.frozen) return;
+      /* the hero badge rests while the entrance screen covers it */
+      if (!intro && document.documentElement.dataset.loader === "on") return;
       step(); render();
       raf = requestAnimationFrame(loop);
     };
@@ -217,6 +219,7 @@ export function IdBadge({ placement = "about", onActivate }: { placement?: Place
     card.addEventListener("keydown", key);
     window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", start);
+    window.addEventListener("studio:enter", start);
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
@@ -228,6 +231,7 @@ export function IdBadge({ placement = "about", onActivate }: { placement?: Place
       card.removeEventListener("keydown", key);
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", start);
+      window.removeEventListener("studio:enter", start);
     };
   }, [placement]);
 
@@ -249,7 +253,7 @@ export function IdBadge({ placement = "about", onActivate }: { placement?: Place
         <span className="badge-clip" aria-hidden="true"><i /></span>
         <div className="badge-top" aria-hidden="true"><b>JG<i>.</i></b><span>ID pass</span></div>
         <div className="badge-photo" aria-hidden="true">
-          <Image src="/profile/junry-gallego-crossed-arms.png" alt="" width={300} height={300} sizes="290px" draggable={false} preload={placement !== "about"} />
+          <Image src="/profile/junry-gallego-crossed-arms.png" alt="" width={300} height={300} sizes="290px" draggable={false} preload={placement === "intro"} fetchPriority={placement === "intro" ? "high" : "auto"} />
         </div>
         <div className="badge-info" aria-hidden="true">
           <strong>Junry J. Gallego</strong>

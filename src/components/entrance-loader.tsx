@@ -26,6 +26,8 @@ export function EntranceLoader() {
     if (leavingRef.current || root.dataset.loader !== "on") return;
     leavingRef.current = true;
     setLeaving(true);
+    /* the page behind has been skipped until now (see cinema.css); bring it back */
+    root.dataset.leaving = "true";
     try { sessionStorage.setItem("jg-entered", "1"); } catch { /* private mode: show it again next time */ }
 
     const overlay = overlayRef.current;
@@ -39,6 +41,7 @@ export function EntranceLoader() {
       /* the hero badge takes over exactly where the flying card landed */
       if (heroStage) heroStage.dataset.built = "instant";
       delete root.dataset.loader;
+      delete root.dataset.leaving;
       window.dispatchEvent(new CustomEvent("studio:enter", { detail: { simple: false } }));
       document.getElementById("op-title")?.focus({ preventScroll: true });
     };

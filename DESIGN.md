@@ -7,3 +7,5 @@
 - **Signature details:** the ID pass entrance, the cursors that build the page, and real websites playing inside frames as you scroll.
 - **Rules:** real screens instead of mock-ups whenever a site is public; one label per cover; reading text is 15px or larger; motion always has a still version for reduced motion.
 - **Updating a screen:** replace `public/screens/<slug>.webp` (1240px wide) and `<slug>-phone.webp` (440px wide), then update the heights in `src/data/screens.ts`.
+- **Demos** (`recovery-demo.tsx`, `section-editor.tsx`): working, small, and always on made-up data. The cursors step aside while someone uses one.
+- **Pause button** (`motion-toggle.tsx`): stops the cursors and loops; remembered in localStorage as `jg-motion`.

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { LocalTime } from "./local-time";
+import { MotionToggle } from "./motion-toggle";
 
 const links = [
   { label: "Work", href: "/work" },
@@ -31,7 +32,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="container header-inner">
         <Link className="wordmark" data-intro="0.2" data-label="Logo" href="/" aria-label="Junry Jumawan Gallego home" onClick={() => setOpen(false)}>junry<span className="brand-dot">.</span></Link>
-        <p className="header-time"><LocalTime prefix="Iligan City, PH · " /></p>
+        <div className="header-time"><LocalTime prefix="Iligan City, PH · " /><MotionToggle /></div>
         <nav className="desktop-nav" data-intro="0.4" data-label="Nav" aria-label="Main navigation">
           {links.map(link => <Link key={link.label} href={link.href === "/work" && pathname === "/" ? "/#work" : link.href} aria-current={link.href === "/work" && pathname.startsWith("/work") ? "page" : undefined}>{link.label}</Link>)}
         </nav>
@@ -41,6 +42,7 @@ export function SiteHeader() {
       {open && <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile navigation">
         {links.map(link => <Link key={link.label} href={link.href === "/work" && pathname === "/" ? "/#work" : link.href} onClick={() => setOpen(false)}>{link.label}<ArrowUpRight size={18} /></Link>)}
         <Link href="/#contact" onClick={() => setOpen(false)}>Contact <ArrowUpRight size={18} /></Link>
+        <MotionToggle />
       </nav>}
     </header>
   );
