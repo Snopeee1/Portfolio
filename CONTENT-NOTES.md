@@ -18,7 +18,7 @@ The redesign presents Junry as a Full-Stack Software Developer, specializing in 
 - Each case study states the contribution and current scope. Prototypes and future phases are labeled explicitly.
 - Private-system artwork is a labeled illustration. It contains no member, customer, financial, or authentication records.
 - Commerce assets come from the existing portfolio or the actual storefront sources listed below. External brand links are references, not claims that the current site matches every contributed revision.
-- The contact form prepares an email draft. It does not send email or claim that an inquiry has been delivered.
+- The contact form has no backend. It opens WhatsApp or the email app with the message filled in, and the visitor presses send there.
 - The production metadata base points to the existing Junry portfolio domain. The user authorized production publication and a GitHub push on 2026-09-16.
 - Fonts are bundled from the official Google Fonts repository. License files are included next to the fonts.
 

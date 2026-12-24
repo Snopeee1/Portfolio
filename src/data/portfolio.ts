@@ -80,6 +80,40 @@ export const projects: Project[] = [
     note: "The mobile application and backend foundation are implemented. The web administration and analytics portal is a subsequent delivery phase. The visual here is a workflow illustration.", related: ["petmate", "revive-recovery-australia"],
   },
   {
+    slug: "dodo-chocolates", name: "The Dodo Chocolates", subtitle: "Shopify homepage, built section by section.", category: "Shopify & ecommerce", year: "2026", status: "Ongoing store development", role: "Shopify homepage development",
+    summary: "The Shopify store of The Dodo Chocolates, a brand selling Dubai-style chocolate bars, mini pouches and gift boxes. I'm building the homepage section by section with custom Liquid.",
+    challenge: "The store sells bars, mini pouches, bundles and gift boxes. The homepage has to show that range clearly and still get someone on a phone to the right product quickly.",
+    approach: "I write each homepage section as Custom Liquid inside the Shopify theme editor. It's quicker than a separate theme build, and every section can be checked in the real store before moving to the next one.",
+    capabilities: [
+      { title: "Custom Liquid sections", text: "Homepage sections written in Liquid, HTML and CSS and placed in the existing theme." },
+      { title: "Work in the theme editor", text: "Sections are added and adjusted directly in the editor, so changes can be reviewed one at a time." },
+    ], stack: ["Shopify", "Liquid", "CSS", "Responsive UI"], visual: "commerce", color: "#e9dcc3",
+    note: "Ongoing work on the homepage. The rest of the store, its products and photos belong to the brand.", links: [{ label: "Visit The Dodo Chocolates", href: "https://dodochocolates.com/" }], related: ["nipnu", "cencal-motorsport"],
+  },
+  {
+    slug: "iligan-cheesecake-house", name: "Iligan Cheesecake House", subtitle: "Website for a local café in Iligan City.", category: "Full-stack systems", year: "2026", status: "In development · client preview", role: "Website design & development",
+    summary: "A website for Iligan Cheesecake House, a café in Pala-o that has been open since 2016. It covers the menu, cake orders, VIP room reservations and the café's story.",
+    challenge: "People look up a café on their phone to check the menu, the opening hours and how to order or reserve. Those answers have to come first, without losing the feel of the place.",
+    approach: "I'm building it in Next.js around the café's own photos and colours. The client reviews a preview version and I adjust it from their feedback.",
+    capabilities: [
+      { title: "Menu and cake orders", text: "Signature cheesecakes with photos and prices, plus a separate page for ordering a cake." },
+      { title: "Reservations and members", text: "Pages for VIP rooms and events, and for the café's Black Card." },
+      { title: "The café's story", text: "Real photos of the storefront and rooms, opening hours and location." },
+    ], stack: ["Next.js", "React", "Vercel", "Responsive UI"], visual: "commerce", color: "#efe2c6",
+    note: "Still in development. This is the preview version the client is reviewing, so details can change before launch.", related: ["rayo-electric", "icybreeze"],
+  },
+  {
+    slug: "nipnu", name: "NipNu", subtitle: "Shopify homepage design and development.", category: "Shopify & ecommerce", year: "2026", status: "Ongoing storefront work", role: "Shopify homepage design & development",
+    summary: "The Shopify store of NipNu, a brand selling reusable nipple covers. I'm working on the design and build of the homepage.",
+    challenge: "Shoppers need to work out which cover suits which outfit, and which size to pick, before they feel ready to add one to the cart.",
+    approach: "I'm working on the homepage so it leads with the outfit, then shows the covers with price, size and add to cart in the same place, on phone and desktop.",
+    capabilities: [
+      { title: "Homepage design", text: "Layout, type and colour for the homepage sections, based on the brand's own look." },
+      { title: "Product sections", text: "Product cards with colour and size options, price and add to cart on the homepage." },
+    ], stack: ["Shopify", "Liquid", "CSS", "Responsive UI"], visual: "commerce", color: "#ecd3cf",
+    note: "Ongoing work on the homepage. Products, photos and videos belong to the brand.", links: [{ label: "Visit NipNu", href: "https://nipnucover.com/" }], related: ["dodo-chocolates", "bia-skin"],
+  },
+  {
     slug: "salted-seas", name: "Salted Seas", subtitle: "Shopify pages and storefront development.", category: "Shopify & ecommerce", year: "2025", status: "Team contract project", role: "Shopify development & page building",
     summary: "A team project on a skincare Shopify store. I built and revised pages, product information and responsive sections based on design feedback and analytics.",
     challenge: "The store has to explain the product clearly and keep the path from landing page to purchase simple, especially on mobile.",

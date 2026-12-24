@@ -1,10 +1,12 @@
 import Image from "next/image";
 import { Activity, ArrowRight, CalendarDays, Check, CheckCircle2, CircleDot, Code2, Database, FileCheck2, LayoutDashboard, MapPin, PawPrint, ShieldCheck, ShoppingBag, Snowflake, Users, Waves, Zap } from "lucide-react";
 import type { Project } from "@/data/portfolio";
+import { screens } from "@/data/screens";
 
 export function ProjectVisual({ project, large = false }: { project: Project; large?: boolean }) {
   return <div data-project={project.slug} className={`project-visual visual-${project.visual}${large ? " visual-large" : ""}`} style={{ backgroundColor: project.color }} aria-hidden={project.visual !== "commerce" && project.visual !== "petmate" ? true : undefined}>
-    {project.visual === "commerce" && project.image ? <>
+    {screens[project.slug] ? <Image className="screen-image" src={`/screens/${project.slug}.webp`} alt={`${project.name} homepage`} width={1240} height={screens[project.slug].d} sizes={large ? "(max-width: 900px) 100vw, 1200px" : "(max-width: 700px) 100vw, 620px"} />
+    : project.visual === "commerce" && project.image ? <>
       <Image className="commerce-image" src={project.image} alt={`${project.name} brand and product imagery`} fill sizes={large ? "(max-width: 900px) 100vw, 1200px" : "(max-width: 700px) 100vw, 50vw"} />
       <span className="visual-corner"><ShoppingBag size={13} /> Shopify storefront</span>
     </> : project.visual === "petmate" ? <>

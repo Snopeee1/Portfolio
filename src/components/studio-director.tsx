@@ -43,13 +43,10 @@ const AUTO: [string, Mode, string?, boolean?][] = [
   [".marquee-window", "block", "Marquee · Projects"],
   [".home .tag", "text"],
   [".sec-note", "text"],
-  [".chips", "block", "Tabs · Filter"],
-  [".chips-all", "block", "Link"],
-  [".wg-item .project-title-link", "text"],
-  [".wg-item .project-subtitle", "text"],
-  [".wg-item .project-tags", "block", "Tags"],
-  [".svc-card .sv", "block", "Frame · Visual"],
-  [".svc-copy > *", "text"],
+  [".windex-title", "text"],
+  [".windex li", "block", "Row · Project"],
+  [".wi-all", "block", "Button"],
+  [".svc-row", "block", "Row · Service"],
   [".flow-top", "block", "Bar"],
   [".flow-node", "block", "Node"],
   [".flow-base", "text"],
@@ -62,23 +59,16 @@ const AUTO: [string, Mode, string?, boolean?][] = [
   [".m-chart", "block", "Chart"],
   [".m-log", "block", "Log"],
   [".mock-toast", "block", "Toast", true],
-  [".col-label", "text"],
-  [".roles > li", "block", "Role"],
-  [".mini-logos", "block", "Logos"],
+  [".about-block > h3", "text"],
   [".idea-steps > li", "block", "Step"],
   [".quote-card > *", "block"],
   [".timeline > li", "block", "Item"],
-  [".wins-title", "text"],
-  [".wins > li", "block", "Item"],
   [".logo-rows > .logo-row", "block", "Marquee · Logos"],
-  [".tool-grid > article header", "block", "Header"],
-  [".tool-grid > article ul", "block", "Logos"],
-  [".home .strip", "block", "Strip"],
   [".faq-items > details", "block", "Accordion"],
   [".contact-rows > li", "block", "Row"],
   [".contact-socials", "block", "Links"],
-  [".contact-form-title", "text"],
-  [".contact-form .form-row", "block", "Field"],
+  [".contact-time", "text"],
+  [".contact-form > label, .contact-form .form-row", "block", "Field"],
   [".contact-submit", "block", "Button"],
   [".footer-top > *", "block"],
   [".footer-giant .display", "text"],
@@ -86,9 +76,9 @@ const AUTO: [string, Mode, string?, boolean?][] = [
 ];
 
 const IDLE_TARGETS = [
-  ".sec-head h2", ".btn", ".chip", ".svc-card", ".flow-node", ".m-stat", ".tool-grid > article",
-  ".wins li", ".timeline li", ".faq-items details", ".contact-rows a", ".project-card", ".op-side li",
-  ".about-col", ".quote-card", ".spot-copy h2", ".op-name",
+  ".sec-head h2", ".opening .btn", ".contact .btn", ".chip", ".svc-row", ".flow-node", ".m-stat", ".tool-list > article",
+  ".timeline li", ".faq-items details", ".contact-rows a", ".project-card", ".op-side li",
+  ".idea-steps li", ".quote-card", ".spot-copy h2", ".op-name",
 ].join(",");
 const ENTRY_IDLE = ".entry-corner, .entry-hint";
 
@@ -369,15 +359,16 @@ export function StudioDirector() {
       const rv = el.closest<HTMLElement>("[data-reveal]");
       if (!rv) return;
       let waited = 0;
-      while (alive && rv.dataset.in !== "true" && waited < 1500) { await later(80); waited += 80; }
-      await later(240);
+      while (alive && rv.dataset.in !== "true" && waited < 900) { await later(60); waited += 60; }
+      await later(160);
     };
     const queue: HTMLElement[] = [];
+    const queuedAt = new WeakMap<HTMLElement, number>();
     const deferred = new Set<HTMLElement>();
     const requeue = () => {
       deferred.forEach(el => {
         if (!el.isConnected || el.dataset.built) { deferred.delete(el); return; }
-        if (!blocked(el)) { deferred.delete(el); queue.push(el); }
+        if (!blocked(el)) { deferred.delete(el); queuedAt.set(el, performance.now()); queue.push(el); }
       });
       void pump();
     };
@@ -389,7 +380,10 @@ export function StudioDirector() {
         const el = queue.shift()!;
         if (el.dataset.built || !el.isConnected) continue;
         if (blocked(el)) { deferred.add(el); continue; }
-        const c = await waitCursor(900);
+        /* never keep the visitor waiting: anything already scrolled past, or
+           queued for too long, simply appears */
+        if (el.getBoundingClientRect().bottom < 0 || performance.now() - (queuedAt.get(el) ?? 0) > 1100) { el.dataset.built = "true"; requeue(); continue; }
+        const c = await waitCursor(400);
         if (!c) { el.dataset.built = el.dataset.mode === "text" ? "typed" : "true"; requeue(); continue; }
         void build(el, c, (el.dataset.mode as Mode) || "block", true).then(requeue);
         await later(70);
@@ -402,6 +396,7 @@ export function StudioDirector() {
         const enough = e.intersectionRatio > .22 || e.intersectionRect.height > window.innerHeight * .3;
         if (!e.isIntersecting || !enough || el.dataset.built) continue;
         io.unobserve(el);
+        queuedAt.set(el, performance.now() + 400);
         void whenRevealed(el).then(() => { queue.push(el); void pump(); });
       }
     }, { threshold: [0, .22, .4] });
