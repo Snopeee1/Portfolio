@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { IdBadge } from "./id-badge";
+import { enterWithMusic, enterWithoutMusic } from "./music-player";
 
 /* Entrance on the home page: the ID badge drops in on its lanyard and builds
    itself, and the visitor clicks/taps it (or scrolls, swipes up, or presses
@@ -21,10 +22,12 @@ export function EntranceLoader() {
   const [leaving, setLeaving] = useState(false);
   const [flying, setFlying] = useState(false);
 
-  const enter = useCallback(() => {
+  const enter = useCallback((quiet = false) => {
     const root = document.documentElement;
     if (leavingRef.current || root.dataset.loader !== "on") return;
     leavingRef.current = true;
+    /* must run inside the visitor's click: browsers only allow sound after one */
+    if (quiet) enterWithoutMusic(); else enterWithMusic();
     setLeaving(true);
     /* the page behind has been skipped until now (see cinema.css); bring it back */
     root.dataset.leaving = "true";
@@ -77,7 +80,7 @@ export function EntranceLoader() {
     };
     const onTouchMove = (e: TouchEvent) => { if (touchY !== null && touchY - e.touches[0].clientY > 50) { touchY = null; enter(); } };
     const onKey = (e: KeyboardEvent) => {
-      if ((e.target as Element).closest?.("a")) return;
+      if ((e.target as Element).closest?.("a, .entry-quiet")) return;
       if (["Enter", "ArrowDown", "PageDown", " ", "Escape"].includes(e.key)) { e.preventDefault(); enter(); }
     };
     window.addEventListener("wheel", onWheel, { passive: true });
@@ -100,10 +103,11 @@ export function EntranceLoader() {
       <p className="entry-corner tl" data-ebuild="3" data-mode="text">JG<i>.</i> <span>— Junry Gallego</span></p>
       <p className="entry-corner tr" data-ebuild="3" data-mode="text">Portfolio <span>&rsquo;26</span></p>
 
-      <IdBadge placement="intro" onActivate={enter} />
+      <IdBadge placement="intro" onActivate={() => enter()} />
 
       <div className="entry-foot">
         <p className="entry-hint" data-ebuild="1" data-mode="text"><i aria-hidden="true" /><span className="on-hover">Click the ID to enter</span><span className="on-touch">Tap the ID to enter</span></p>
+        <p className="entry-music" data-ebuild="1" data-mode="text">Music starts when you enter. It plays through Spotify, which uses cookies. <button type="button" className="entry-quiet" onClick={() => enter(true)}>Enter without music</button></p>
       </div>
 
       <p className="entry-corner bl" data-ebuild="3" data-mode="text">Full-stack · Shopify · Systems</p>

@@ -6,7 +6,9 @@ import { ChevronDown, ListMusic, Pause, Play, SkipBack, SkipForward, X } from "l
 import { playlist } from "@/data/playlist";
 
 /* A record player that drives Spotify's official embed.
-   - Nothing from Spotify loads until the visitor presses play.
+   - It starts with the click that enters the site (browsers block sound before
+     a click). "Enter without music" loads nothing from Spotify.
+   - The playlist loops: after the last song it goes back to the first.
    - Spotify's terms say its player may not be hidden or covered, so while music
      plays it is always on screen: in the open panel, or in the small dock. */
 
@@ -36,6 +38,13 @@ function loadApi() {
   });
   return apiPromise;
 }
+
+/* The entrance asks for music with these. The choice lasts for the visit, so a
+   refresh keeps the music on (from the first click) or keeps it off. */
+const MUSIC_EVENT = "jg:music";
+const remember = (on: boolean) => { try { sessionStorage.setItem("jg-music", on ? "on" : "off"); } catch { /* private mode */ } };
+export function enterWithMusic() { remember(true); window.dispatchEvent(new Event(MUSIC_EVENT)); }
+export function enterWithoutMusic() { remember(false); }
 
 type View = "closed" | "open" | "dock";
 type Status = "idle" | "loading" | "ready" | "nudge" | "blocked";
@@ -83,12 +92,12 @@ export function MusicPlayer() {
           if (data.duration > 0 && data.position >= data.duration - 60) {
             if (!last.current.duration) return;
             last.current = { position: 0, duration: 0 };
-            if (wanted.current && index.current < playlist.length - 1) {
-              index.current += 1;
+            if (wanted.current) {
+              index.current = (index.current + 1) % playlist.length;
               setCurrent(index.current);
               c.loadUri(uriOf(index.current));
               c.play();
-            } else { wanted.current = false; setPlaying(false); }
+            } else setPlaying(false);
             return;
           }
           if (data.isPaused) return setPlaying(false);
@@ -98,17 +107,33 @@ export function MusicPlayer() {
           setPlaying(true);
         });
       });
-    } catch { setStatus("blocked"); }
+    } catch { setStatus("blocked"); setView(v => (v === "dock" ? "closed" : v)); }
   }, [expectSound]);
+
+  useEffect(() => {
+    const begin = () => { disarm(); setView(v => (v === "closed" ? "dock" : v)); void start(index.current); };
+    const onAct = (e: Event) => {
+      if ((e.target as Element).closest?.(".mp")) disarm(); /* they are using the player themselves */
+      else begin();
+    };
+    const arm = () => { window.addEventListener("click", onAct, true); window.addEventListener("keydown", onAct, true); };
+    const disarm = () => { window.removeEventListener("click", onAct, true); window.removeEventListener("keydown", onAct, true); };
+    /* someone who scrolled in has not clicked yet: start from their first click */
+    const onEnter = () => { if (navigator.userActivation && !navigator.userActivation.hasBeenActive) arm(); else begin(); };
+    window.addEventListener(MUSIC_EVENT, onEnter);
+    try { if (sessionStorage.getItem("jg-music") === "on") arm(); } catch { /* private mode */ }
+    return () => { disarm(); window.removeEventListener(MUSIC_EVENT, onEnter); };
+  }, [start]);
 
   const toggle = () => {
     const ctl = controller.current;
     if (!ctl || status === "blocked" || (!playing && !last.current.duration)) return void start(current);
-    if (playing) { wanted.current = false; window.clearTimeout(nudge.current); ctl.pause(); }
-    else { wanted.current = true; ctl.resume(); expectSound(); }
+    if (playing) { remember(false); wanted.current = false; window.clearTimeout(nudge.current); ctl.pause(); }
+    else { remember(true); wanted.current = true; ctl.resume(); expectSound(); }
   };
   const step = (by: number) => void start((current + by + playlist.length) % playlist.length);
   const stop = () => {
+    remember(false);
     wanted.current = false;
     window.clearTimeout(nudge.current);
     controller.current?.pause();
