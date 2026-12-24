@@ -55,9 +55,6 @@ const AUTO: [string, Mode, string?, boolean?][] = [
   [".spot-lede", "text"],
   [".spot-features > li", "block", "Feature"],
   [".spot-copy .btn", "block", "Button"],
-  [".rd-bar", "block", "Bar"],
-  [".rd-row", "block", "Row · Member"],
-  [".rd-foot", "block", "Actions"],
   [".about-block > h3", "text"],
   [".idea-steps > li", "block", "Step"],
   [".quote-card > *", "block"],
@@ -245,6 +242,7 @@ export function StudioDirector() {
         await move(c, r.x, r.y);
         const label = mode === "text" ? "Text" : el.dataset.label;
         const b = await drag(c, r, fast, label);
+        if (el.dataset.built) { void fadeBlock(b, 60); return; }
 
         if (mode === "text") {
           /* type it in: I-beam sweeps along while a clip reveals the text */
@@ -398,6 +396,8 @@ export function StudioDirector() {
         if (!e.isIntersecting || !enough || el.dataset.built) continue;
         io.unobserve(el);
         queuedAt.set(el, performance.now() + 400);
+        /* slow device: show it anyway, by the clock rather than by frames */
+        timers.push(window.setTimeout(() => { if (!el.dataset.built) el.dataset.built = "true"; }, 2000));
         void whenRevealed(el).then(() => { queue.push(el); void pump(); });
       }
     }, { threshold: [0, .22, .4] });
