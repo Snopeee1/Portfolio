@@ -1116,3 +1116,108 @@ body:has(.contact-form:focus-within) :is(.sd-cursor, .sd-select) { opacity: 0 !i
   .pc-rd .rd-row { grid-template-columns: minmax(0, 1fr) 84px 66px 118px; gap: 10px; min-height: 66px; padding: 8px 16px; } .pc-rd .rd-row > * { grid-row: 1; }
   .pc-rd .rd-row > :nth-child(1) { grid-column: 1; } .pc-rd .rd-days { grid-column: 2; } .pc-rd .rd-amount { grid-column: 3; } .pc-rd .rd-act { grid-column: 4; }
 }
+
+/* ==========================================================================
+   Music player: a cobalt record player around Spotify's official embed.
+   The embed is never covered or restyled (Spotify's terms).
+   ========================================================================== */
+.mp { position: fixed; z-index: 48; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); view-transition-name: music-player; }
+::view-transition-group(music-player) { z-index: 90; animation: none; }
+::view-transition-old(music-player) { display: none; }
+::view-transition-new(music-player) { animation: none; }
+html[data-loader="on"] .mp { visibility: hidden; }
+.mp [hidden] { display: none !important; }
+.mp-disc { position: relative; display: block; flex: none; width: 48px; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(from 20deg, #fff0 0 8%, #ffffff2b 13%, #fff0 19% 50%, #ffffff24 62%, #fff0 70%), repeating-radial-gradient(circle, #0b0f1c 0 1.5px, #1a2140 1.5px 2.5px); box-shadow: inset 0 0 0 1px #4f7bff55, 0 8px 22px -8px #000; animation: mpSpin 3.6s linear infinite paused; }
+.mp-disc i { position: absolute; inset: 31%; border-radius: 50%; background: radial-gradient(circle, #06080f 0 14%, transparent 15%), linear-gradient(120deg, #1d4be6 48%, #a9c0ff 50%); }
+.mp[data-playing] .mp-disc { animation-play-state: running; }
+@keyframes mpSpin { to { transform: rotate(360deg); } }
+
+.mp-pill { display: flex; align-items: center; min-height: 62px; padding: 6px; border-radius: 999px; border: 1px solid var(--line-2); background: #0c1122f2; color: var(--text); text-align: left; cursor: pointer; box-shadow: 0 18px 50px -18px #000, 0 0 40px -18px #2d5ff2; transition: border-color .25s, background .25s; }
+.mp-pill:hover { border-color: var(--cobalt-2); background: #111a35; }
+.mp-pill-text { display: grid; gap: 3px; overflow: hidden; white-space: nowrap; max-width: 220px; padding: 0 20px 0 13px; transition: max-width .5s var(--ease-out), padding .5s var(--ease-out), opacity .25s; }
+.mp-pill b { font-size: 15px; line-height: 1.2; }
+.mp-pill-text span { font-size: 13px; line-height: 1.2; color: var(--muted); }
+.mp-pill[data-small]:not(:hover, :focus-visible) .mp-pill-text { max-width: 0; padding: 0; opacity: 0; }
+.mp button:focus-visible, .mp a:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
+
+.mp-panel { display: flex; flex-direction: column; width: min(412px, calc(100vw - 24px)); max-height: min(720px, calc(100dvh - 116px)); border-radius: 24px; border: 1px solid var(--line-2); background: radial-gradient(120% 60% at 0% 0%, #2d5ff24d, transparent 70%), #0b1020; box-shadow: 0 40px 100px -20px #000; overflow: hidden; outline: none; animation: mpIn .45s var(--ease-out) both; }
+@keyframes mpIn { from { opacity: 0; transform: translateY(18px); } }
+.mp-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 12px 4px 22px; }
+.mp-head h2 { margin: 0; font-size: 34px; line-height: 1; color: var(--text); }
+.mp-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; transition: color .2s, background .2s; }
+.mp-icon:hover { color: #fff; background: #ffffff12; }
+.mp-icon svg { width: 19px; height: 19px; }
+.mp-deck { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 20px; align-items: center; padding: 10px 22px 6px; }
+.mp-turntable { position: relative; }
+.mp-turntable .mp-disc { width: 124px; }
+.mp-arm { position: absolute; right: -2px; top: -2px; width: 4px; height: 74px; border-radius: 4px; background: linear-gradient(#dfe7ff, #8ba0dc); transform-origin: 50% 5px; transform: rotate(-6deg); transition: transform .8s var(--ease-out); }
+.mp-arm::before { content: ""; position: absolute; left: 50%; top: -3px; width: 16px; height: 16px; translate: -50% 0; border-radius: 50%; background: #27325c; box-shadow: inset 0 0 0 4px #dfe7ff; }
+.mp-arm::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 9px; height: 15px; translate: -50% 0; border-radius: 3px; background: #dfe7ff; }
+.mp[data-playing] .mp-arm { transform: rotate(24deg); }
+.mp-now { display: grid; gap: 4px; min-width: 0; }
+.mp-now strong { font-size: 20px; line-height: 1.2; font-weight: 750; }
+.mp-now > span { font-size: 14px; line-height: 1.4; color: var(--muted); }
+.mp-controls { display: flex; align-items: center; gap: 4px; margin: 6px 0 0 -12px; }
+.mp-play { display: grid; place-items: center; width: 50px; height: 50px; border: 0; border-radius: 50%; background: var(--cobalt); color: #fff; cursor: pointer; transition: background .2s; }
+.mp-play:hover { background: var(--cobalt-2); }
+.mp-play svg { width: 20px; height: 20px; fill: currentColor; }
+.mp-status { margin: 0; padding: 6px 22px 12px; font-size: 14px; line-height: 1.45; color: var(--ice); }
+.mp-status a, .mp-note a { color: var(--ice); text-decoration: underline; text-underline-offset: 3px; }
+.mp-dock { display: flex; align-items: center; padding: 0 14px; }
+.mp-embed { flex: 1; min-width: 0; }
+.mp-embed iframe { display: block; border: 0; color-scheme: light; } /* without this Chrome paints white corners behind it */
+.mp-dock-side { display: none; }
+.mp-list { list-style: none; margin: 12px 0 0; padding: 4px 10px; flex: 1 1 auto; min-height: 120px; overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--line); scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.mp-list button { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 56px; padding: 7px 12px; border: 0; border-radius: 12px; background: none; color: var(--text); text-align: left; cursor: pointer; }
+.mp-list button:hover { background: #ffffff0d; }
+.mp-list button[aria-current] { background: #2d5ff233; }
+.mp-list button:focus-visible { outline-offset: -2px; }
+.mp-song { display: grid; gap: 2px; min-width: 0; }
+.mp-song b { font-size: 15px; line-height: 1.3; font-weight: 650; }
+.mp-song span { font-size: 13px; line-height: 1.35; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-time { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mp-eq { display: flex; align-items: flex-end; gap: 3px; height: 16px; }
+.mp-eq i { width: 4px; height: 4px; border-radius: 2px; background: #46527d; transform-origin: bottom; }
+.mp-list button[aria-current] .mp-eq i { background: var(--ice); }
+.mp[data-playing] .mp-list button[aria-current] .mp-eq i { height: 16px; animation: mpEq .9s ease-in-out infinite alternate; }
+.mp[data-playing] .mp-eq i:nth-child(2) { animation-delay: -.45s !important; }
+.mp[data-playing] .mp-eq i:nth-child(3) { animation-delay: -.7s !important; }
+@keyframes mpEq { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+.mp-note { margin: 0; padding: 12px 22px 16px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+/* small dock: Spotify's player stays in full view, with two buttons beside it */
+.mp[data-view="dock"] :is(.mp-head, .mp-deck, .mp-status, .mp-list, .mp-note) { display: none; }
+.mp[data-view="dock"] .mp-panel { animation: none; border-radius: 20px; }
+.mp[data-view="dock"] .mp-dock { padding: 8px 4px 8px 8px; }
+.mp[data-view="dock"] .mp-dock-side { display: grid; }
+@media (max-width: 640px) {
+  .mp { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  .mp-pill-text span { display: none; }
+  .mp-pill { min-height: 56px; padding: 5px; } .mp-pill .mp-disc { width: 44px; }
+  .mp-panel { max-height: calc(100dvh - 100px); }
+  .mp-deck { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; }
+  .mp-turntable .mp-disc { width: 98px; }
+  .mp-arm { height: 60px; }
+  .site-footer { padding-bottom: 76px; }
+  body:has(.mp[data-view="dock"]) .site-footer { padding-bottom: 128px; }
+}
+/* short phones: wait until the first screen's buttons have scrolled away */
+@media (max-width: 640px) and (max-height: 740px) { .mp-pill:not([data-small]) { visibility: hidden; } }
+@media (max-height: 480px) {
+  .mp-deck { display: none; }
+  .mp-dock { position: sticky; top: 0; z-index: 1; padding-block: 6px; background: #0b1020; }
+}
+@media (max-height: 640px) {
+  .mp-panel { overflow-y: auto; }
+  .mp-list { flex: none; overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) { .mp-disc, .mp-eq i, .mp-panel { animation: none !important; } .mp-arm { transition: none; } }
+html[data-calm] :is(.mp-disc, .mp-eq i) { animation: none !important; }
+@media print { .mp { display: none; } }
+
+/* ---------- Privacy page ---------- */
+.legal { max-width: 760px; padding-block: clamp(56px, 8vw, 110px) clamp(80px, 10vw, 130px); }
+.legal h1 { font-size: clamp(56px, 9vw, 116px); margin: 0 0 22px; font-weight: 400; }
+.legal h2 { margin: 40px 0 10px; font-size: 22px; line-height: 1.3; letter-spacing: 0; font-weight: 700; color: var(--text); }
+.legal p { margin: 0 0 12px; font-size: 17px; line-height: 1.7; color: #c3cadd; }
+.legal a { color: var(--ice); text-decoration: underline; text-underline-offset: 3px; }

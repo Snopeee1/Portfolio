@@ -12,3 +12,4 @@
 - **Project pages** (`src/app/work/[slug]`): lit in the project's own colour (`lightOf` in `src/data/cases.ts`). Close-ups and "how it works" steps live in the same file.
 - **Page transitions:** the cover in All work and the cover on the project page share the name `cover-<slug>`, so one grows into the other.
 - **Link previews:** `public/og/<slug>.jpg`, 1200 x 630.
+- **Music player** (`music-player.tsx`, songs in `src/data/playlist.ts`): a cobalt record player that drives Spotify's official embed. Nothing loads until play is pressed. Spotify's terms say the embed can't be covered, hidden or restyled, so it stays visible while music plays, and `/privacy` explains the cookies. It is called "My playlist", not a soundtrack, so it doesn't look like the artist endorses the site.

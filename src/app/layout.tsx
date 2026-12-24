@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { StudioDirector } from "@/components/studio-director";
+import { MusicPlayer } from "@/components/music-player";
 import { profile } from "@/data/portfolio";
 import "./globals.css";
 import "./cinema.css";
@@ -25,5 +26,5 @@ export const metadata: Metadata = {
 const studioFlag = "try{var d=document.documentElement;var calm=false;try{calm=localStorage.getItem('jg-motion')==='off'}catch(e){}if(calm)d.dataset.calm='on';if(!calm&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.dataset.studio='on';var seen=false;try{seen=!!sessionStorage.getItem('jg-entered')}catch(e){}if(location.pathname==='/'&&!location.hash&&!seen){d.dataset.loader='on';setTimeout(function(){if(!d.dataset.hydrated)delete d.dataset.loader},9000)}}catch(e){}";
 export const viewport: Viewport = { themeColor: "#06080f", colorScheme: "dark" };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" data-scroll-behavior="smooth" className={`${manrope.variable} ${plexMono.variable} ${anton.variable} ${serif.variable}`} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: studioFlag }} /></head><body suppressHydrationWarning><a className="skip-link" href="#main">Skip to content</a><SiteHeader />{children}<SiteFooter /><StudioDirector /></body></html>;
+  return <html lang="en" data-scroll-behavior="smooth" className={`${manrope.variable} ${plexMono.variable} ${anton.variable} ${serif.variable}`} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: studioFlag }} /></head><body suppressHydrationWarning><a className="skip-link" href="#main">Skip to content</a><SiteHeader />{children}<SiteFooter /><MusicPlayer /><StudioDirector /></body></html>;
 }
