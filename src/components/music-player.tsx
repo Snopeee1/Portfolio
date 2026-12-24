@@ -57,6 +57,7 @@ export function MusicPlayer() {
   const [scrolled, setScrolled] = useState(false);
   const host = useRef<HTMLDivElement>(null);
   const pill = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLOListElement>(null);
   const panel = useRef<HTMLElement>(null);
   const controller = useRef<Controller | null>(null);
   const index = useRef(0);
@@ -161,6 +162,15 @@ export function MusicPlayer() {
     return () => document.removeEventListener("keydown", onKey);
   }, [view, minimise]);
 
+  /* keep the current song in sight, without moving the page */
+  useEffect(() => {
+    const box = list.current;
+    const row = box?.children[current] as HTMLElement | undefined;
+    if (view !== "open" || !box || !row) return;
+    const top = row.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+    if (top < box.scrollTop || top + row.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = top - (box.clientHeight - row.offsetHeight) / 2;
+  }, [view, current]);
+
   const song = playlist[current];
   const message = status === "loading" ? "Loading Spotify…"
     : status === "nudge" ? "If it’s silent, press play in the Spotify player below."
@@ -171,7 +181,7 @@ export function MusicPlayer() {
     <div className="mp" data-view={view} data-playing={playing || undefined}>
       <button ref={pill} type="button" className="mp-pill" data-small={scrolled || undefined} hidden={view !== "closed"} aria-expanded={false} aria-label="Open my playlist" onClick={open}>
         <span className="mp-disc" aria-hidden="true"><i /></span>
-        <span className="mp-pill-text"><b>My playlist</b><span>{playlist.length} songs with Bruno Mars</span></span>
+        <span className="mp-pill-text"><b>My playlist</b><span>{playlist.length} songs, mostly Bruno Mars</span></span>
       </button>
 
       <section ref={panel} className="mp-panel" hidden={view === "closed"} tabIndex={-1} aria-label="My playlist">
@@ -202,7 +212,7 @@ export function MusicPlayer() {
           </div>
         </div>
 
-        <ol className="mp-list">
+        <ol ref={list} className="mp-list">
           {playlist.map((s, i) => <li key={s.id}>
             <button type="button" aria-current={i === current ? "true" : undefined} onClick={() => (i === current && controller.current ? toggle() : void start(i))}>
               <span className="mp-eq" aria-hidden="true"><i /><i /><i /></span>
