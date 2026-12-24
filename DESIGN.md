@@ -9,3 +9,6 @@
 - **Updating a screen:** replace `public/screens/<slug>.webp` (1240px wide) and `<slug>-phone.webp` (440px wide), then update the heights in `src/data/screens.ts`.
 - **Demos** (`recovery-demo.tsx`, `section-editor.tsx`): working, small, and always on made-up data. The cursors step aside while someone uses one.
 - **Pause button** (`motion-toggle.tsx`): stops the cursors and loops; remembered in localStorage as `jg-motion`.
+- **Project pages** (`src/app/work/[slug]`): lit in the project's own colour (`lightOf` in `src/data/cases.ts`). Close-ups and "how it works" steps live in the same file.
+- **Page transitions:** the cover in All work and the cover on the project page share the name `cover-<slug>`, so one grows into the other.
+- **Link previews:** `public/og/<slug>.jpg`, 1200 x 630.

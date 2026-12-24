@@ -21,7 +21,7 @@ const SEGMENTS = 9;
 const STRAP_TEXT = "JUNRY GALLEGO ✦ BUILT TO SHIP ✦ ".repeat(6);
 
 type P = { x: number; y: number; px: number; py: number };
-type Placement = "hero" | "about" | "intro";
+type Placement = "hero" | "about" | "intro" | "lost";
 
 export function IdBadge({ placement = "about", onActivate }: { placement?: Placement; onActivate?: () => void }) {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -235,7 +235,7 @@ export function IdBadge({ placement = "about", onActivate }: { placement?: Place
     };
   }, [placement]);
 
-  const stageClass = placement === "hero" ? "badge-stage badge-hero" : placement === "intro" ? "badge-stage badge-intro" : "badge-stage";
+  const stageClass = placement === "hero" ? "badge-stage badge-hero" : placement === "intro" ? "badge-stage badge-intro" : placement === "lost" ? "badge-stage badge-lost" : "badge-stage";
   const stageAttrs = placement === "hero" ? { "data-intro": "3", "data-label": "Badge · ID" } : placement === "about" ? { "data-build": "", "data-label": "Badge · ID" } : {};
   const label = "ID badge: Junry Jumawan Gallego, full-stack developer, 6 years of coding and Shopify experience, Iligan City, Philippines.";
   const strapId = `strap-path-${placement}`;

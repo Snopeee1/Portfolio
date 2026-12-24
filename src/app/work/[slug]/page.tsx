@@ -1,19 +1,33 @@
 import type { Metadata } from "next";
+import { ViewTransition, type CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, MoveRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { projects, profile } from "@/data/portfolio";
-import { ProjectVisual } from "@/components/project-visual";
-import { CaseScreens } from "@/components/case-screens";
+import { closeups, flows, lightOf } from "@/data/cases";
 import { screens } from "@/data/screens";
+import { CaseFlow } from "@/components/case-flow";
+import { CaseScreens } from "@/components/case-screens";
+import { Closeups } from "@/components/closeups";
+import { DataFlow } from "@/components/data-flow";
 import { ProjectCard } from "@/components/project-card";
+import { ProjectCover } from "@/components/project-cover";
+import { ProjectVisual } from "@/components/project-visual";
+import { RecoveryStill } from "@/components/recovery-still";
+import { RecoveryDemo } from "@/components/recovery-demo";
+import { RevealObserver } from "@/components/reveal-observer";
+import { SectionEditor } from "@/components/section-editor";
 import { ToolBadge } from "@/components/tool-logo";
 
 export function generateStaticParams() { return projects.map(({ slug }) => ({ slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const project = projects.find(p => p.slug === slug);
-  return project ? { title: `${project.name} — Case Study`, description: project.summary, alternates: { canonical: `/work/${slug}` }, openGraph: { title: `${project.name} — Junry Jumawan Gallego`, description: project.summary, url: `/work/${slug}` } } : { title: "Project not found" };
+  const p = projects.find(p => p.slug === slug);
+  if (!p) return { title: "Project not found" };
+  const image = { url: `/og/${slug}.jpg`, width: 1200, height: 630, alt: `${p.name}, a project by ${profile.name}` };
+  return { title: p.name, description: p.summary, alternates: { canonical: `/work/${slug}` },
+    openGraph: { title: `${p.name}: ${p.role}`, description: p.summary, url: `/work/${slug}`, images: [image] },
+    twitter: { card: "summary_large_image", title: `${p.name}: ${p.role}`, description: p.summary, images: [image.url] } };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -21,6 +35,61 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const project = projects.find(p => p.slug === slug);
   if (!project) notFound();
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
-  const related = project.related.map(slug => projects.find(p => p.slug === slug)).filter(p => p !== undefined);
-  return <main id="main" className="case-page"><div className="container"><Link className="back-link" href="/work"><ArrowLeft size={16} /> All work</Link><header className="case-heading"><p className="eyebrow">{project.category} <span className="case-dot">/</span> {project.year}</p><h1>{project.name}<span className="green-period">.</span></h1><p className="case-subtitle">{project.subtitle}</p><p className="case-summary">{project.summary}</p></header><div className="case-facts"><div><span>MY CONTRIBUTION</span><p>{project.role}</p></div><div><span>PROJECT STATUS</span><p>{project.status}</p></div><div><span>FOCUS</span><p>{project.category}</p></div></div>{screens[slug] ? <CaseScreens slug={slug} name={project.name} /> : <ProjectVisual project={project} large />}<p className="case-visual-note">{project.note}</p><div className="case-body"><aside className="case-sidebar"><span className="eyebrow">IN THIS PROJECT</span><nav aria-label="Case study sections"><a href="#challenge">01 / The challenge</a><a href="#approach">02 / The approach</a><a href="#scope">03 / What I worked on</a><a href="#technology">04 / The toolkit</a></nav>{project.links?.map(link => <a key={link.href} className="case-external" href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<ArrowUpRight size={16} /></a>)}</aside><div className="case-story"><section id="challenge"><p className="eyebrow">01 / THE CHALLENGE</p><h2>What the project needed</h2><p>{project.challenge}</p></section><section id="approach"><p className="eyebrow">02 / THE APPROACH</p><h2>How I approached it</h2><p>{project.approach}</p></section><section id="scope"><p className="eyebrow">03 / WHAT I WORKED ON</p><h2>What I did</h2><div className="capability-grid">{project.capabilities.map((item, i) => <article key={item.title}><span>0{i + 1}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></section><section id="technology"><p className="eyebrow">04 / THE TOOLKIT</p><h2>What I used</h2><div className="case-stack">{project.stack.map(tool => <ToolBadge key={tool} name={tool} />)}</div></section></div></div><div className="case-cta"><div><p className="eyebrow">SIMILAR PROJECT</p><h2 className="display">Need something <em className="serif">similar?</em></h2></div><a className="button button-dark" href={`mailto:${profile.email}?subject=${encodeURIComponent(`Project inquiry — inspired by ${project.name}`)}`}>Email project details <ArrowUpRight size={18} /></a></div><section className="related-projects"><div className="related-heading"><h2 className="display">Related <em className="serif">projects.</em></h2><Link href="/work" className="text-link">All projects <MoveRight size={17} /></Link></div><div className="project-grid">{related.map(p => <ProjectCard key={p.slug} project={p} />)}</div></section><Link href={`/work/${next.slug}`} className="case-next"><span>Next project</span><strong className="display">{next.name}</strong><ArrowUpRight size={40} strokeWidth={1.4} /></Link></div></main>;
+  const related = project.related.map(s => projects.find(p => p.slug === s)).filter(p => p !== undefined);
+  const flow = flows[slug];
+  const looks = closeups[slug];
+  const isRevive = slug === "revive-recovery-australia";
+  const message = `Hi Junry, I saw ${project.name} in your portfolio and I need something similar.`;
+
+  return (
+    <main id="main" className="cs" style={{ ["--light" as string]: lightOf(slug) } as CSSProperties}>
+      <RevealObserver />
+      <div className="container">
+        <Link className="cs-back" href="/work"><ArrowLeft size={17} /> All work</Link>
+        <header className="cs-head">
+          <h1 className="display" data-build data-mode="text">{project.name}</h1>
+          <div className="cs-intro">
+            <div>
+              <p className="cs-lead">{project.summary}</p>
+              {project.links && <div className="cs-links">{project.links.map((l, i) => <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={i ? "link-arrow" : "btn btn-light"}>{l.label} <ArrowUpRight size={16} /></a>)}</div>}
+            </div>
+            <dl className="cs-facts">
+              <div data-build data-label="Row"><dt>My part</dt><dd>{project.role}</dd></div>
+              <div data-build data-label="Row"><dt>Status</dt><dd>{project.status}</dd></div>
+              <div data-build data-label="Row"><dt>When</dt><dd>{project.year}</dd></div>
+            </dl>
+          </div>
+        </header>
+
+        <ViewTransition name={`cover-${slug}`} share="morph" default="none"><div className="cs-cover">{screens[slug] ? <CaseScreens slug={slug} name={project.name} /> : project.visual === "recovery" ? <RecoveryStill slug={slug} /> : <ProjectVisual project={project} large />}</div></ViewTransition>
+        <p className="cs-note">{project.note}</p>
+
+        <section className="cs-row" data-reveal><h2 className="display" data-build data-mode="text">What it <em className="serif">needed.</em></h2><p>{project.challenge}</p></section>
+        <section className="cs-row" data-reveal><h2 className="display" data-build data-mode="text">How I <em className="serif">did it.</em></h2><p>{project.approach}</p></section>
+
+        {isRevive && <section className="cs-block" data-reveal><h2 className="display">Try <em className="serif">an import.</em></h2><RecoveryDemo /><div className="cs-gap"><DataFlow /></div></section>}
+        {flow && <section className="cs-block" data-reveal><h2 className="display">{flow.title}</h2><CaseFlow steps={flow.steps} /></section>}
+
+        <section className="cs-block" data-reveal>
+          <h2 className="display">What I <em className="serif">worked on.</em></h2>
+          <ul className="cs-did">{project.capabilities.map(c => <li key={c.title} data-build data-label="Row"><h3>{c.title}</h3><p>{c.text}</p></li>)}</ul>
+        </section>
+
+        {looks && <section className="cs-block"><h2 className="display" data-reveal>A closer <em className="serif">look.</em></h2><Closeups slug={slug} name={project.name} items={looks} /></section>}
+        {slug === "dodo-chocolates" && <section className="cs-block" data-reveal><h2 className="display">How a section <em className="serif">works.</em></h2><p className="cs-sub">Sections like these have settings the store team can change themselves. This one is a sample, not from the store.</p><SectionEditor /></section>}
+
+        <section className="cs-row cs-tools" data-reveal><h2 className="display">Built <em className="serif">with.</em></h2><div>{project.stack.map(t => <ToolBadge key={t} name={t} />)}</div></section>
+
+        <section className="cs-cta" data-reveal data-build data-label="Card · Contact">
+          <h2 className="display">Need something <em className="serif">similar?</em></h2>
+          <div><a className="btn btn-light" href={`${profile.whatsapp}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} /> WhatsApp</a><a className="btn btn-line" href={`mailto:${profile.email}?subject=${encodeURIComponent(`A project like ${project.name}`)}&body=${encodeURIComponent(message)}`}><Mail size={17} /> Email</a></div>
+        </section>
+
+        <section className="cs-block"><h2 className="display" data-reveal>Related <em className="serif">work.</em></h2><div className="pc-grid" data-pair>{related.map(p => <ProjectCard key={p.slug} project={p} />)}</div></section>
+      </div>
+      <Link href={`/work/${next.slug}`} className="cs-next" style={{ ["--light" as string]: lightOf(next.slug) } as CSSProperties}>
+        <div className="container"><div><span>Next project</span><strong className="display">{next.name}</strong><ArrowUpRight size={44} strokeWidth={1.4} aria-hidden="true" /></div><div className="cs-peek" aria-hidden="true"><ProjectCover project={next} /></div></div>
+      </Link>
+    </main>
+  );
 }

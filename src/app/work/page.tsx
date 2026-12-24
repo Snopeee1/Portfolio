@@ -1,11 +1,30 @@
 import type { Metadata } from "next";
-import { categories, type Category } from "@/data/portfolio";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { categories, projects, type Category } from "@/data/portfolio";
 import { WorkLibrary } from "@/components/work-library";
+import { RevealObserver } from "@/components/reveal-observer";
 
-export const metadata: Metadata = { title: "Selected Work", description: "Explore Junry Jumawan Gallego’s full-stack systems, Shopify ecommerce projects, API integrations, Figma design, and mobile applications.", alternates: { canonical: "/work" } };
+export const metadata: Metadata = { title: "All Work", description: "Junry Jumawan Gallego’s full-stack systems, Shopify stores, API integrations and mobile apps, with what he did on each one.", alternates: { canonical: "/work" } };
 
 export default async function WorkPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const { category } = await searchParams;
   const initialCategory = categories.includes(category as Category) ? category as Category : "All work";
-  return <main className="container work-page" id="main"><div className="work-page-heading"><p className="eyebrow"><span className="status-dot" /> PROJECT WORK</p><h1>Projects &<br /><span className="muted-heading">contributions.</span></h1><p>Web and mobile apps, Shopify stores, API integrations and UI/UX prototypes. Each one says what I did and where it stands now.</p></div><WorkLibrary key={initialCategory} initialCategory={initialCategory} /><div className="work-end-note">Team contributions, private systems, and prototypes are labeled on their project pages.</div></main>;
+  const now = projects.filter(p => /ongoing|in development|platform development/i.test(p.status)).length;
+  return (
+    <main className="wk" id="main">
+      <RevealObserver />
+      <div className="container">
+        <header className="wk-head">
+          <h1 className="display" data-build data-mode="text">All my <em className="serif">work.</em></h1>
+          <p data-build data-mode="text">{projects.length} projects you can look through, and I&apos;m still working on {now} of them. Each page says what I did and where the project stands now.</p>
+        </header>
+        <WorkLibrary key={initialCategory} initialCategory={initialCategory} />
+        <section className="wk-end">
+          <h2 className="display">Need something <em className="serif">like these?</em></h2>
+          <Link href="/#contact" className="btn btn-light">Tell me about it <ArrowUpRight size={16} /></Link>
+        </section>
+      </div>
+    </main>
+  );
 }

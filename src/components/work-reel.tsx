@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { ViewTransition, useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { screens } from "@/data/screens";
@@ -115,7 +115,7 @@ export function WorkReel({ projects }: { projects: Project[] }) {
     <div ref={root} className="reel" style={{ ["--n" as string]: n } as CSSProperties}>
       <div className="reel-stage">
         <div className="reel-lights" aria-hidden="true">{projects.map(p => <i key={p.slug} style={{ ["--light" as string]: screens[p.slug]?.light ?? "#2f8f7d" } as CSSProperties} />)}</div>
-        {projects.map(p => (
+        {projects.map((p, i) => (
           <article key={p.slug} className="reel-scene" data-slug={p.slug} style={{ ["--scene" as string]: screens[p.slug]?.light ?? "#2f8f7d" } as CSSProperties}>
             <div className="container reel-in">
               <div className="reel-copy">
@@ -129,7 +129,7 @@ export function WorkReel({ projects }: { projects: Project[] }) {
                   {p.links?.[0] && <a href={p.links[0].href} target="_blank" rel="noopener noreferrer" className="link-arrow">{p.visual === "petmate" ? "See it in Figma" : "Visit the site"} <ArrowUpRight size={15} /></a>}
                 </div>
               </div>
-              <div className="reel-shot" data-kind={screens[p.slug] ? "site" : "app"}>
+              <ViewTransition name={active === i ? `cover-${p.slug}` : undefined} share="morph" default="none"><div className="reel-shot" data-kind={screens[p.slug] ? "site" : "app"}>
                 {screens[p.slug] ? <>
                   <BrowserFrame slug={p.slug} name={p.name} sizes="(max-width: 999px) 100vw, 860px" />
                   <PhoneFrame slug={p.slug} name={p.name} />
@@ -137,7 +137,7 @@ export function WorkReel({ projects }: { projects: Project[] }) {
                   <PhoneFrame slug={p.slug} name={`${p.name} home screen`} src="/projects/petmate-home.svg" height={952} />
                   <PhoneFrame slug={p.slug} name={`${p.name} booking screen`} src="/projects/petmate-appointments.svg" height={952} />
                 </>}
-              </div>
+              </div></ViewTransition>
             </div>
           </article>
         ))}

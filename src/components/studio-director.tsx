@@ -57,6 +57,10 @@ const AUTO: [string, Mode, string?, boolean?][] = [
   [".spot-copy .btn", "block", "Button"],
   [".about-block > h3", "text"],
   [".idea-steps > li", "block", "Step"],
+  [".cf > li", "block", "Step"],
+  [".cl figure", "block", "Frame · Close-up"],
+  [".wk-bar", "block", "Bar"],
+  [".wk-end > *", "block"],
   [".quote-card > *", "block"],
   [".timeline > li", "block", "Item"],
   [".logo-rows > .logo-row", "block", "Marquee · Logos"],
@@ -73,7 +77,7 @@ const AUTO: [string, Mode, string?, boolean?][] = [
 
 const IDLE_TARGETS = [
   ".sec-head h2", ".opening .btn", ".contact .btn", ".chip", ".svc-row", ".flow-node", ".tool-list > article",
-  ".timeline li", ".faq-items details", ".contact-rows a", ".project-card", ".op-side li",
+  ".timeline li", ".faq-items details", ".contact-rows a", ".pc-title", ".cs-row h2", ".cs-did li", ".cs-facts div", ".op-side li",
   ".idea-steps li", ".quote-card", ".spot-copy h2", ".op-name",
 ].join(",");
 const ENTRY_IDLE = ".entry-corner, .entry-hint";
