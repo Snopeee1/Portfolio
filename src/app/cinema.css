@@ -452,7 +452,7 @@ html[data-loader="on"] .site-header { visibility: hidden; }
 .badge-intro .badge-card[data-live] .badge-code { animation: typeIn .7s 2.45s steps(28, end) both; }
 @keyframes photoScan { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes scanLine { 0% { top: 0; opacity: 1; } 92% { top: 100%; opacity: 1; } 100% { top: 100%; opacity: 0; } }
-@keyframes typeIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes typeIn { from { clip-path: inset(-.3em 100% -.3em 0); } to { clip-path: inset(-.3em 0 -.3em 0); } }
 
 /* foot: the hint */
 .entry-foot { position: absolute; z-index: 3; left: 0; right: 0; bottom: clamp(48px, 8vh, 90px); display: flex; flex-direction: column; align-items: center; gap: 14px; pointer-events: none; }
@@ -548,9 +548,10 @@ html[data-loader="on"] .sd-layer { z-index: 120; }
 .badge-info dl { display: grid; gap: 5px; margin: 12px 0 0; }
 .badge-info dl div { display: flex; justify-content: space-between; gap: 10px; padding-top: 5px; border-top: 1px dashed #2a3354; font: 500 10px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .badge-info dt { color: var(--dim); } .badge-info dd { margin: 0; color: #dbe1ee; }
-.badge-code { display: flex; align-items: stretch; flex-wrap: wrap; gap: 2px; height: 46px; margin-top: 10px; padding: 7px 8px 0; border-radius: 8px; background: #eef1f8; overflow: hidden; }
-.badge-code i { height: 22px; background: #0a0e19; }
-.badge-code small { flex-basis: 100%; font: 500 8px/1 var(--mono); letter-spacing: .14em; color: #0a0e19; }
+.badge-code { display: flex; flex-direction: column; gap: 5px; height: 46px; margin-top: 10px; padding: 7px 9px 6px; border-radius: 8px; background: #eef1f8; overflow: hidden; }
+.badge-code svg { display: block; flex: 1; width: 100%; min-height: 0; fill: #0a0e19; }
+.badge-code small { display: flex; justify-content: space-between; font: 500 8px/1 var(--mono); letter-spacing: .14em; color: #0a0e19; }
+.badge-code small span:last-child { margin-right: -.14em; }
 .badge-sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(calc(110deg + var(--tilt, 0) * 2deg), transparent 30%, #ffffff12 45%, transparent 60%); }
 .badge-hint { position: absolute; left: 4%; bottom: 3%; margin: 0; font: italic 400 24px/1 var(--font-serif), serif; color: var(--ice); opacity: .75; transform: rotate(-6deg); pointer-events: none; }
 

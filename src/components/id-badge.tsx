@@ -20,6 +20,13 @@ import { useEffect, useRef } from "react";
 const SEGMENTS = 9;
 const STRAP_TEXT = "JUNRY GALLEGO ✦ BUILT TO SHIP ✦ ".repeat(6);
 
+/* the barcode: bar, gap, bar, gap… stretched to the full width of the strip */
+const CODE = "3121131221132112312113221311221321123112213212311321122131121321131122312113";
+const { bars: BARS, width: BARCODE_WIDTH } = [...CODE, "2"].map(Number).reduce(
+  (acc, w, i) => { if (i % 2 === 0) acc.bars.push({ x: acc.width, w }); acc.width += w; return acc; },
+  { bars: [] as { x: number; w: number }[], width: 0 },
+);
+
 type P = { x: number; y: number; px: number; py: number };
 type Placement = "hero" | "about" | "intro" | "lost";
 
@@ -266,8 +273,8 @@ export function IdBadge({ placement = "about", onActivate }: { placement?: Place
           </dl>
         </div>
         <div className="badge-code" aria-hidden="true">
-          {[3, 1, 2, 1, 1, 3, 2, 1, 3, 1, 1, 2, 3, 1, 2, 2, 1, 3, 1, 2, 1, 1, 3, 2, 1, 2, 3, 1].map((w, i) => <i key={i} style={{ width: w * 1.6 }} />)}
-          <small>0402 · 2026 · AU UK PH</small>
+          <svg viewBox={`0 0 ${BARCODE_WIDTH} 10`} preserveAspectRatio="none" shapeRendering="crispEdges">{BARS.map(b => <rect key={b.x} x={b.x} width={b.w} height="10" />)}</svg>
+          <small><span>0402</span><span>2026</span><span>AU UK PH</span></small>
         </div>
         <span className="badge-holo" aria-hidden="true" />
         <span className="badge-sheen" aria-hidden="true" />
