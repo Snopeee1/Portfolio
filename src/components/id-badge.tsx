@@ -253,7 +253,7 @@ export function IdBadge({ placement = "about", onActivate }: { placement?: Place
         <span className="badge-clip" aria-hidden="true"><i /></span>
         <div className="badge-top" aria-hidden="true"><b>JG<i>.</i></b><span>ID pass</span></div>
         <div className="badge-photo" aria-hidden="true">
-          <Image src="/profile/junry-gallego-crossed-arms.png" alt="" width={300} height={300} sizes="290px" draggable={false} preload={placement === "intro"} fetchPriority={placement === "intro" ? "high" : "auto"} />
+          <Image src="/profile/junry-gallego-id.jpg" alt="" width={1000} height={703} sizes="400px" draggable={false} preload={placement === "intro"} fetchPriority={placement === "intro" ? "high" : "auto"} />
         </div>
         <div className="badge-info" aria-hidden="true">
           <strong>Junry J. Gallego</strong>

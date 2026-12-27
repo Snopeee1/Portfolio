@@ -11,7 +11,7 @@ export const profile = {
     { platform: "GitHub", label: "Snopeee1", href: "https://github.com/Snopeee1" },
     { platform: "GitHub", label: "Snopeeee", href: "https://github.com/Snopeeee" },
   ],
-  resume: "https://drive.google.com/file/d/1yhbb2fapt0b2Q_4wq80DgaeXCGZyoof0/view?usp=sharing",
+  resume: "/junry-jumawan-gallego-resume.pdf",
   location: "Iligan City, Philippines",
 };
 

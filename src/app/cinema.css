@@ -541,7 +541,7 @@ html[data-loader="on"] .sd-layer { z-index: 120; }
 .badge-top b i { display: inline-block; width: 6px; height: 6px; margin-left: 2px; background: var(--cobalt-2); font-size: 0; }
 .badge-photo { position: relative; height: 200px; border-radius: 12px; overflow: hidden; background: radial-gradient(80% 70% at 50% 75%, #2d5ff2aa, #1a2758 55%, #0d1430); }
 .badge-photo::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, #ffffff06 0 1px, transparent 1px 3px); }
-.badge-photo img { position: absolute; left: 50%; bottom: -6px; width: 112%; height: auto; max-width: none; transform: translateX(-50%); pointer-events: none; }
+.badge-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .badge-info { padding: 14px 2px 6px; }
 .badge-info strong { display: block; font: 800 21px/1.05 var(--font-manrope), sans-serif; letter-spacing: -.035em; }
 .badge-info > span { display: block; margin-top: 3px; font-size: 12.5px; color: var(--cobalt-2); font-weight: 600; }
