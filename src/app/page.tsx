@@ -30,9 +30,9 @@ const process = [
 ];
 
 const journey = [
-  { when: "Now", title: "Software Developer & Administrator", where: "Revive Recovery for Anytime Fitness · SEB Group & JYM Group · AU / UK" },
+  { when: "2023–now", title: "Software Developer & Administrator", where: "Revive Recovery for Anytime Fitness · SEB Group & JYM Group · AU / UK" },
   { when: "2023 →", title: "Shopify developer", where: "Freelance and team projects: themes, store setup, integrations" },
-  { when: "Before", title: "Junior developer", where: "My first developer job after teaching myself" },
+  { when: "2021–22", title: "Junior developer", where: "My first developer job after teaching myself" },
   { when: "2020", title: "Learning to code", where: "During the pandemic, from YouTube tutorials and a lot of practice" },
 ];
 

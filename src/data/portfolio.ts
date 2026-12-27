@@ -40,7 +40,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "revive-recovery-australia", name: "Revive Recovery", subtitle: "Member recovery, arrears tracking, and CRM.", category: "Full-stack systems", year: "2024–present", status: "Ongoing system development", role: "Full-stack development & administration",
+    slug: "revive-recovery-australia", name: "Revive Recovery", subtitle: "Member recovery, arrears tracking, and CRM.", category: "Full-stack systems", year: "2023–present", status: "Ongoing system development", role: "Full-stack development & administration",
     summary: "A member recovery and CRM system for Anytime Fitness gym groups in Australia. It keeps arrears, payment status, follow-ups and reports in one place instead of spread across spreadsheets.",
     challenge: "Recovery work depends on records from ClubWise, DebitSuccess and internal reports. When those live in separate spreadsheets, it's hard to see where a member stands, decide who to follow up first, and keep a clean history.",
     approach: "I work across the whole system: the admin screens, the server-side rules and the database. That includes recovery workflows, import validation, reports, and keeping the production server running.",
@@ -80,7 +80,7 @@ export const projects: Project[] = [
     note: "The mobile application and backend foundation are implemented. The web administration and analytics portal is a subsequent delivery phase. The visual here is a workflow illustration.", related: ["petmate", "revive-recovery-australia"],
   },
   {
-    slug: "dodo-chocolates", name: "The Dodo Chocolates", subtitle: "Shopify homepage, built section by section.", category: "Shopify & ecommerce", year: "2026", status: "Ongoing store development", role: "Shopify homepage development",
+    slug: "dodo-chocolates", name: "The Dodo Chocolates", subtitle: "Shopify homepage, built section by section.", category: "Shopify & ecommerce", year: "Nov 2026–present", status: "Ongoing store development", role: "Shopify homepage development",
     summary: "The Shopify store of The Dodo Chocolates, a brand selling Dubai-style chocolate bars, mini pouches and gift boxes. I'm building the homepage section by section with custom Liquid.",
     challenge: "The store sells bars, mini pouches, bundles and gift boxes. The homepage has to show that range clearly and still get someone on a phone to the right product quickly.",
     approach: "I write each homepage section as Custom Liquid inside the Shopify theme editor. It's quicker than a separate theme build, and every section can be checked in the real store before moving to the next one.",
@@ -103,7 +103,7 @@ export const projects: Project[] = [
     note: "Still in development. This is the preview version the client is reviewing, so details can change before launch.", related: ["rayo-electric", "icybreeze"],
   },
   {
-    slug: "nipnu", name: "NipNu", subtitle: "Shopify homepage design and development.", category: "Shopify & ecommerce", year: "2026", status: "Ongoing storefront work", role: "Shopify homepage design & development",
+    slug: "nipnu", name: "NipNu", subtitle: "Shopify homepage design and development.", category: "Shopify & ecommerce", year: "Oct 2026–present", status: "Ongoing storefront work", role: "Shopify homepage design & development",
     summary: "The Shopify store of NipNu, a brand selling reusable nipple covers. I'm working on the design and build of the homepage.",
     challenge: "Shoppers need to work out which cover suits which outfit, and which size to pick, before they feel ready to add one to the cart.",
     approach: "I'm working on the homepage so it leads with the outfit, then shows the covers with price, size and add to cart in the same place, on phone and desktop.",
@@ -114,7 +114,7 @@ export const projects: Project[] = [
     note: "Ongoing work on the homepage. Products, photos and videos belong to the brand.", links: [{ label: "Visit NipNu", href: "https://nipnucover.com/" }], related: ["dodo-chocolates", "bia-skin"],
   },
   {
-    slug: "salted-seas", name: "Salted Seas", subtitle: "Shopify pages and storefront development.", category: "Shopify & ecommerce", year: "2025", status: "Team contract project", role: "Shopify development & page building",
+    slug: "salted-seas", name: "Salted Seas", subtitle: "Shopify pages and storefront development.", category: "Shopify & ecommerce", year: "Aug–Sep 2025", status: "Team contract project", role: "Shopify development & page building",
     summary: "A team project on a skincare Shopify store. I built and revised pages, product information and responsive sections based on design feedback and analytics.",
     challenge: "The store has to explain the product clearly and keep the path from landing page to purchase simple, especially on mobile.",
     approach: "I worked with the designers and copywriters to build the page structure, turned their content into responsive sections, and used analytics and Clarity recordings to decide what to fix next.",
@@ -143,27 +143,27 @@ export const projects: Project[] = [
     capabilities: [{ title: "Custom service website", text: "Responsive marketing pages, editable Services content, business settings, and structured business information." }, { title: "Appointment requests", text: "Preferred date and time window, server-side validation, spam controls, and an admin notification workflow." }, { title: "Admin inbox", text: "Private requests with New, Contacted, Confirmed, Completed, and Cancelled statuses." }, { title: "Attribution capture", text: "UTM parameters, GCLID, landing page, and referrer captured with the request to support marketing follow-up." }], stack: ["WordPress", "PHP", "JavaScript", "CSS", "Marketing attribution"], visual: "rayo", color: "#f3e7ce", note: "The theme is implemented; production hosting and email-delivery configuration remain launch steps. Appointment requests require staff confirmation.", related: ["icybreeze", "motovan-shopify"],
   },
   {
-    slug: "bia-skin", name: "BIA Skin", subtitle: "Shopify Broadcast theme customization.", category: "Shopify & ecommerce", year: "2026", status: "Ongoing storefront refinement", role: "Shopify theme development & UI refinement",
+    slug: "bia-skin", name: "BIA Skin", subtitle: "Shopify Broadcast theme customization.", category: "Shopify & ecommerce", year: "Aug 2026–present", status: "Ongoing storefront refinement", role: "Shopify theme development & UI refinement",
     summary: "Ongoing redesign and custom section work on BIA Skin's Shopify store (Broadcast theme), making the homepage, collection and product pages consistent on desktop and mobile.",
     challenge: "Product cards, images, fonts and buttons need to look like one brand, and every customisation has to keep working across different products and screen sizes.",
     approach: "I turn the brand's design direction into theme changes, adjust product and collection interactions, and fix Liquid and CSS issues one by one as they come up.",
     capabilities: [{ title: "Broadcast theme refinement", text: "Homepage, collection, and product page changes to typography, spacing, colors, and responsive layouts." }, { title: "Product-card interactions", text: "Image hover behavior, sold-out states, badges, CTA buttons, review presentation, swatches, and mobile styling." }, { title: "Custom content sections", text: "Collection, story, newsletter, promotional, image, and video sections aligned with the brand direction." }, { title: "Theme maintenance", text: "Liquid and CSS fixes and responsive checks to keep custom elements consistent across the storefront." }], stack: ["Shopify", "Liquid", "Broadcast theme", "JavaScript", "CSS", "Responsive QA"], visual: "commerce", image: "/projects/bia-banner.jpg", color: "#f0e3df", note: "An ongoing contribution to an existing brand storefront. The preview uses the brand’s actual homepage banner. The live storefront may include later changes by the team.", links: [{ label: "Visit BIA Skin", href: "https://www.biaskin.com/" }], related: ["salted-seas", "cencal-motorsport"],
   },
   {
-    slug: "cencal-motorsport", name: "CenCal Motorsport", subtitle: "Storewide Shopify development and ongoing improvements.", category: "Shopify & ecommerce", year: "2026–present", status: "Ongoing storewide development", role: "Shopify development across the whole store",
-    summary: "Ongoing work across CenCal Motorsport's whole Shopify store, not just one page. They sell automotive parts and accessories organised by vehicle model.",
+    slug: "cencal-motorsport", name: "CenCal Motorsport", subtitle: "Storewide Shopify development and improvements.", category: "Shopify & ecommerce", year: "Jun–Nov 2026", status: "Client project", role: "Shopify development across the whole store",
+    summary: "Work across CenCal Motorsport's whole Shopify store, not just one page. They sell automotive parts and accessories organised by vehicle model.",
     challenge: "Customers need to find parts for their vehicle in a large catalogue. Navigation, collections, product pages and the cart have to keep working as the store changes.",
-    approach: "I work across the existing store, check how each change affects related pages, and test the path from choosing a vehicle and product through to the cart. Work is ongoing and reviewed as each piece is done.",
+    approach: "I worked across the existing store, checked how each change affected related pages, and tested the path from choosing a vehicle and product through to the cart. I reported progress to the client as each piece was done.",
     capabilities: [
       { title: "Storewide development", text: "Development work across the Shopify storefront, including its shared theme and page structure." },
       { title: "Catalog and shopping flow", text: "Storewide scope spanning navigation, vehicle-based product discovery, collections, and product pages." },
       { title: "Cart and page consistency", text: "Review how storefront updates connect to shopping actions and the cart across desktop and mobile browsers." },
-      { title: "Ongoing refinement", text: "Continued implementation, review, and fixes as store requirements change." },
+      { title: "Refinement", text: "Updates, reviews and fixes as the store's requirements changed." },
     ], stack: ["Shopify", "Liquid", "JavaScript", "CSS"], visual: "commerce", image: "/projects/cencal-banner.jpg", color: "#e9e5db",
-    note: "Ongoing storewide contribution. This preview uses actual imagery from the public storefront; it does not imply sole authorship of every asset, product, or feature.", links: [{ label: "Visit CenCal Motorsport", href: "https://cencalmotorsport.com/" }], related: ["bia-skin", "geminos"],
+    note: "Storewide contribution. This preview uses actual imagery from the public storefront; it does not imply sole authorship of every asset, product, or feature.", links: [{ label: "Visit CenCal Motorsport", href: "https://cencalmotorsport.com/" }], related: ["bia-skin", "geminos"],
   },
   {
-    slug: "marcozo", name: "Marcozo", subtitle: "Shopify store setup and custom Liquid sections.", category: "Shopify & ecommerce", year: "2024", status: "Contract build", role: "Shopify storefront development",
+    slug: "marcozo", name: "Marcozo", subtitle: "Shopify store setup and custom Liquid sections.", category: "Shopify & ecommerce", year: "Sep–Dec 2025", status: "Contract build", role: "Shopify storefront development",
     summary: "A contract build of a jewellery Shopify store: store setup, reusable Liquid sections, product layouts, collections and mobile fixes.",
     challenge: "Jewellery sells on clear product photos and details, easy navigation, and a consistent look across the catalogue.",
     approach: "I set up the store around reusable theme sections and product content, using metafields where products needed their own specific information.",
@@ -184,7 +184,7 @@ export const projects: Project[] = [
     capabilities: [{ title: "Catalog organization", text: "Product and collection structure designed for specialist retail browsing." }, { title: "Theme and page work", text: "Shopify theme edits, GemPages support, navigation refinement, and responsive layouts." }, { title: "Analytics support", text: "GA4, Microsoft Clarity, and Merchant Center integration support." }, { title: "Customer communication", text: "Klaviyo integration support alongside the storefront experience." }], stack: ["Shopify", "GemPages", "GA4", "Merchant Center", "Klaviyo"], visual: "commerce", image: "/brand-assets/pagulayan-hero.webp", color: "#e9e1cb", note: "A team-based contribution; current brand content may differ from the delivered work.", links: [{ label: "Visit brand website", href: "https://pagulayancues.com/" }], related: ["marcozo", "motovan-shopify"],
   },
   {
-    slug: "two-brothers-grooming", name: "Two Brothers Grooming", subtitle: "Ecommerce content and storefront support.", category: "Shopify & ecommerce", year: "Project work", status: "Storefront project", role: "Ecommerce storefront support",
+    slug: "two-brothers-grooming", name: "Two Brothers Grooming", subtitle: "Ecommerce content and storefront support.", category: "Shopify & ecommerce", year: "2025–2026", status: "Storefront project", role: "Ecommerce storefront support",
     summary: "Storefront support for a grooming brand: product content, reusable page sections and shopping layouts for desktop and mobile.",
     challenge: "Grooming products need to show what they do and how to use them, while keeping the store quick to understand.",
     approach: "I helped keep the brand consistent with clear product content, reusable sections and easy-to-find buttons on mobile.",
