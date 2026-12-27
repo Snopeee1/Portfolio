@@ -274,7 +274,7 @@ export function IdBadge({ placement = "about", onActivate }: { placement?: Place
         </div>
         <div className="badge-code" aria-hidden="true">
           <svg viewBox={`0 0 ${BARCODE_WIDTH} 10`} preserveAspectRatio="none" shapeRendering="crispEdges">{BARS.map(b => <rect key={b.x} x={b.x} width={b.w} height="10" />)}</svg>
-          <small><span>0402</span><span>2026</span><span>AU UK PH</span></small>
+          <small><span>0402</span><span>2026</span><span>AU US UK PH</span></small>
         </div>
         <span className="badge-holo" aria-hidden="true" />
         <span className="badge-sheen" aria-hidden="true" />
